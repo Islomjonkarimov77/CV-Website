@@ -73,7 +73,7 @@ export function createEmptyResume(locale: CvLocale = "uz", title = "Mening CV'im
         email: "",
         phone: "",
         location: "",
-        photoUrl: "",
+        photo: "",
         links: [],
       },
       summary: "",

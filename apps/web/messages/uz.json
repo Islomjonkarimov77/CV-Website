@@ -3,7 +3,12 @@
     "title": "CVchi: 10 daqiqada professional CV",
     "description": "Ro'yxatdan o'tmasdan professional CV yarating va PDF yoki Word formatida yuklab oling. O'zbek, rus va ingliz tillarida."
   },
-  "Nav": { "templates": "Shablonlar", "pricing": "Narxlar", "login": "Kirish", "create": "CV yaratish" },
+  "Nav": {
+    "templates": "Shablonlar",
+    "pricing": "Narxlar",
+    "login": "Kirish",
+    "create": "CV yaratish"
+  },
   "Hero": {
     "badge": "Bepul boshlang, ro'yxatdan o'tish shart emas",
     "title": "Ish beruvchi o'qiydigan CV, 10 daqiqada",
@@ -13,9 +18,179 @@
   },
   "Steps": {
     "title": "3 qadamda tayyor",
-    "s1": { "title": "Shablon tanlang", "text": "Rasmli yoki rasmsiz, klassik yoki zamonaviy." },
-    "s2": { "title": "Ma'lumot kiriting", "text": "Har maydonda namuna bor, o'ngda CV jonli ko'rinadi." },
-    "s3": { "title": "Yuklab oling", "text": "PDF yoki Word, A4 formatida, bir bosishda." }
+    "s1": {
+      "title": "Shablon tanlang",
+      "text": "Rasmli yoki rasmsiz, klassik yoki zamonaviy."
+    },
+    "s2": {
+      "title": "Ma'lumot kiriting",
+      "text": "Har maydonda namuna bor, o'ngda CV jonli ko'rinadi."
+    },
+    "s3": {
+      "title": "Yuklab oling",
+      "text": "PDF yoki Word, A4 formatida, bir bosishda."
+    }
   },
-  "Footer": { "rights": "Barcha huquqlar himoyalangan." }
+  "Footer": {
+    "rights": "Barcha huquqlar himoyalangan."
+  },
+  "Editor": {
+    "title": "CV muharriri",
+    "saved": "Saqlandi",
+    "saving": "Saqlanmoqda...",
+    "back": "Orqaga",
+    "next": "Keyingi",
+    "download": "PDF yuklab olish",
+    "downloading": "Tayyorlanmoqda...",
+    "preview": "Ko'rish",
+    "edit": "Tahrirlash",
+    "completeness": "CV {score}% tayyor",
+    "previewLoading": "Ko'rinish tayyorlanmoqda...",
+    "previewError": "Ko'rinishni chizib bo'lmadi. Sahifani yangilang.",
+    "steps": {
+      "basics": "Shaxsiy ma'lumot",
+      "summary": "Men haqimda",
+      "design": "Dizayn",
+      "sections": "Bo'limlar"
+    },
+    "basics": {
+      "intro": "Ish beruvchi siz bilan qanday bog'lanishini yozing.",
+      "fullName": "To'liq ism",
+      "fullNamePh": "Malika Rahimova",
+      "headline": "Lavozim yoki kasb",
+      "headlinePh": "Frontend dasturchi",
+      "email": "Email",
+      "emailPh": "ism@gmail.com",
+      "emailError": "Email noto'g'ri, masalan: ism@gmail.com",
+      "phone": "Telefon",
+      "phonePh": "+998 90 123 45 67",
+      "location": "Shahar",
+      "locationPh": "Toshkent, O'zbekiston",
+      "photo": "Rasm (ixtiyoriy)",
+      "photoHint": "Xalqaro kompaniyalarga rasmsiz CV tavsiya qilinadi.",
+      "photoUpload": "Rasm yuklash",
+      "photoRemove": "Olib tashlash",
+      "photoError": "Rasmni o'qib bo'lmadi. JPEG yoki PNG tanlang.",
+      "links": "Havolalar",
+      "linkLabel": "Nomi",
+      "linkLabelPh": "LinkedIn",
+      "linkUrl": "Manzil",
+      "linkUrlPh": "https://linkedin.com/in/ism",
+      "linkAdd": "Havola qo'shish",
+      "urlError": "Havola https:// bilan boshlanishi kerak"
+    },
+    "summary": {
+      "intro": "2-4 gapda kimligingiz, tajribangiz va kuchli tomonlaringizni yozing.",
+      "label": "Men haqimda",
+      "placeholder": "3 yillik tajribaga ega frontend dasturchi. React va TypeScript bilan...",
+      "tip": "Maslahat: raqamlar ishlating (\"3 yil\", \"20+ loyiha\"). Kamida 50 belgi."
+    },
+    "section": {
+      "add": "Qo'shish",
+      "empty": "Hali yozuv yo'q. \"Qo'shish\" tugmasini bosing.",
+      "remove": "O'chirish",
+      "moveUp": "Yuqoriga",
+      "moveDown": "Pastga",
+      "visible": "CV'da ko'rsatish",
+      "titleLabel": "Bo'lim nomi",
+      "removeSection": "Bo'limni o'chirish",
+      "removeSectionConfirm": "Bo'lim va undagi barcha yozuvlar o'chiriladi.",
+      "cancel": "Bekor qilish",
+      "addSection": "Bo'lim qo'shish",
+      "untitled": "Nomsiz yozuv",
+      "descriptionTip": "Har bir yutuqni yangi qatorda \"-\" bilan boshlang, u ro'yxat bo'ladi."
+    },
+    "fields": {
+      "position": "Lavozim",
+      "positionPh": "Frontend dasturchi",
+      "company": "Kompaniya",
+      "companyPh": "Uzum Market",
+      "location": "Shahar",
+      "locationPh": "Toshkent",
+      "startDate": "Boshlangan",
+      "endDate": "Tugagan",
+      "current": "Hozir shu yerda",
+      "description": "Tavsif",
+      "descriptionPh": "- Sahifa tezligini 40% ga oshirdim\n- 5 kishilik jamoani boshqardim",
+      "institution": "O'quv yurti",
+      "institutionPh": "TATU",
+      "degree": "Daraja",
+      "degreePh": "Bakalavr",
+      "field": "Yo'nalish",
+      "fieldPh": "Dasturiy injiniring",
+      "skill": "Ko'nikma",
+      "skillPh": "React",
+      "level": "Daraja",
+      "levelNone": "Ko'rsatmaslik",
+      "language": "Til",
+      "languagePh": "Ingliz tili",
+      "certificate": "Nomi",
+      "certificatePh": "IELTS 7.0",
+      "issuer": "Bergan tashkilot",
+      "issuerPh": "British Council",
+      "date": "Sana",
+      "url": "Havola",
+      "project": "Loyiha nomi",
+      "projectPh": "CV yaratish sayti",
+      "role": "Rolingiz",
+      "rolePh": "Frontend",
+      "customTitle": "Sarlavha",
+      "customSubtitle": "Qo'shimcha",
+      "customDate": "Sana yoki davr"
+    },
+    "languageLevels": {
+      "A1": "A1 Boshlang'ich",
+      "A2": "A2",
+      "B1": "B1 O'rta",
+      "B2": "B2",
+      "C1": "C1 Yuqori",
+      "C2": "C2 Mukammal",
+      "native": "Ona tili"
+    },
+    "sectionTypes": {
+      "experience": "Ish tajribasi",
+      "education": "Ta'lim",
+      "skills": "Ko'nikmalar",
+      "languages": "Tillar",
+      "certificates": "Sertifikatlar",
+      "projects": "Loyihalar",
+      "custom": "Boshqa bo'lim"
+    },
+    "design": {
+      "intro": "Shablon, rang va shriftni tanlang. Ma'lumotlaringiz o'zgarmaydi.",
+      "template": "Shablon",
+      "color": "Rang",
+      "font": "Shrift",
+      "paper": "Qog'oz o'lchami",
+      "cvLanguage": "CV tili",
+      "cvLanguageHint": "Sana va bo'lim nomlari shu tilda chiqadi.",
+      "premium": "Premium",
+      "premiumHint": "Premium shablon: yuklab olish uchun premium kerak.",
+      "templates": {
+        "classic": "Klassik",
+        "minimal": "Minimal",
+        "modern": "Zamonaviy",
+        "creative": "Kreativ"
+      },
+      "withPhoto": "Rasmli",
+      "noPhoto": "Rasmsiz"
+    },
+    "hints": {
+      "fullName": "Ismingizni yozing",
+      "headline": "Lavozimingizni yozing",
+      "email": "Email qo'shing",
+      "phone": "Telefon qo'shing",
+      "summary": "\"Men haqimda\" qismini to'ldiring",
+      "experience": "Ish tajribasini qo'shing",
+      "education": "Ta'limni qo'shing",
+      "skills": "Ko'nikmalarni qo'shing",
+      "languages": "Tillarni qo'shing"
+    },
+    "downloadPremium": "Bu shablon premium. Premium'ni ochish yoki bepul shablonni tanlash kerak.",
+    "downloadError": "PDF yaratib bo'lmadi. Qayta urinib ko'ring.",
+    "downloadDone": "PDF yuklab olindi",
+    "newCv": "Yangi CV",
+    "newCvConfirm": "Joriy qoralama o'chiriladi va bo'sh CV ochiladi.",
+    "sample": "Namuna bilan to'ldirish"
+  }
 }

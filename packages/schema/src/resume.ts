@@ -11,6 +11,13 @@ const id = z.string().min(1).max(64);
 const shortText = z.string().trim().max(120);
 const longText = z.string().max(3000);
 
+export const MAX_PHOTO_DATA_URL_LENGTH = 200_000;
+
+export const photoDataUrlSchema = z
+  .string()
+  .max(MAX_PHOTO_DATA_URL_LENGTH, "Rasm juda katta")
+  .regex(/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/, "Rasm JPEG yoki PNG bo'lishi kerak");
+
 export const linkSchema = z.object({
   id,
   label: shortText,
@@ -23,7 +30,8 @@ export const basicsSchema = z.object({
   email: z.union([z.literal(""), z.email().max(120)]),
   phone: z.string().trim().max(40),
   location: shortText,
-  photoUrl: z.union([z.literal(""), z.url({ protocol: /^https?$/ }).max(1000)]),
+  /** Rasm CV ichida saqlanadi: kichraytirilgan JPEG/PNG data URL (≈150 KB gacha). */
+  photo: z.union([z.literal(""), photoDataUrlSchema]),
   links: z.array(linkSchema).max(10),
 });
 

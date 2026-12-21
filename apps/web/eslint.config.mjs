@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Build vaqtida ko'chiriladigan fayllar (pdf.js worker, shriftlar)
+    "public/**",
   ]),
 ]);
 

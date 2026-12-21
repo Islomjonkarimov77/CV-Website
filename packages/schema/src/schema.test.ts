@@ -83,3 +83,19 @@ describe("billing", () => {
     expect(canUseTemplate("free", "classic")).toBe(true);
   });
 });
+
+describe("photo", () => {
+  it("accepts a small JPEG data URL and rejects other strings", () => {
+    const ok = createEmptyResume();
+    ok.content.basics.photo = "data:image/jpeg;base64,/9j/4AAQSkZJRg==";
+    expect(resumeSchema.safeParse(ok).success).toBe(true);
+
+    const bad = createEmptyResume();
+    bad.content.basics.photo = "https://evil.example/x.svg";
+    expect(resumeSchema.safeParse(bad).success).toBe(false);
+
+    const svg = createEmptyResume();
+    svg.content.basics.photo = "data:image/svg+xml;base64,PHN2Zz4=";
+    expect(resumeSchema.safeParse(svg).success).toBe(false);
+  });
+});

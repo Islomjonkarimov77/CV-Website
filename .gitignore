@@ -9,3 +9,5 @@ coverage
 *.log
 .DS_Store
 src/generated
+apps/web/public/fonts
+apps/web/public/pdf.worker.min.mjs
