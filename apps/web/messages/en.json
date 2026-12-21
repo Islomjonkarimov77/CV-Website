@@ -1,0 +1,21 @@
+{
+  "Meta": {
+    "title": "CVchi: a professional CV in 10 minutes",
+    "description": "Build a professional CV without signing up and download it as PDF or Word. In Uzbek, Russian and English."
+  },
+  "Nav": { "templates": "Templates", "pricing": "Pricing", "login": "Log in", "create": "Create CV" },
+  "Hero": {
+    "badge": "Start free, no sign-up needed",
+    "title": "A CV employers actually read, in 10 minutes",
+    "subtitle": "Fill in your details, pick a template and download a ready PDF. Applicant tracking systems (ATS) can read it too.",
+    "cta": "Create my CV for free",
+    "secondary": "Browse templates"
+  },
+  "Steps": {
+    "title": "Ready in 3 steps",
+    "s1": { "title": "Pick a template", "text": "With or without a photo, classic or modern." },
+    "s2": { "title": "Fill in your details", "text": "Every field has an example, and the preview updates live." },
+    "s3": { "title": "Download", "text": "PDF or Word, A4, in one click." }
+  },
+  "Footer": { "rights": "All rights reserved." }
+}

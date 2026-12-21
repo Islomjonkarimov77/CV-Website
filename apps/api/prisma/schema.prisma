@@ -1,0 +1,114 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Plan {
+  free
+  premium
+}
+
+enum Role {
+  user
+  admin
+}
+
+model User {
+  id          String    @id @default(uuid()) @db.Uuid
+  email       String?   @unique
+  name        String
+  avatarUrl   String?
+  locale      String    @default("uz")
+  googleId    String?   @unique
+  telegramId  BigInt?   @unique
+  telegramUsername String?
+  plan        Plan      @default(free)
+  role        Role      @default(user)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  sessions    Session[]
+  resumes     Resume[]
+  payments    Payment[]
+  aiUsages    AiUsage[]
+}
+
+model Session {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @db.Uuid
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokenHash String    @unique
+  userAgent        String?
+  ip               String?
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model Resume {
+  id            String    @id @default(uuid()) @db.Uuid
+  userId        String    @db.Uuid
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title         String
+  locale        String
+  theme         Json
+  content       Json
+  schemaVersion Int       @default(1)
+  /// Optimistik qulf: har PATCH'da +1, eski versiya bilan yozilsa 409
+  version       Int       @default(1)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  @@index([userId, updatedAt(sort: Desc)])
+}
+
+enum PaymentMethod {
+  p2p
+  stars
+}
+
+enum PaymentStatus {
+  pending
+  approved
+  rejected
+}
+
+model Payment {
+  id               String        @id @default(uuid()) @db.Uuid
+  userId           String        @db.Uuid
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  method           PaymentMethod
+  amount           Int
+  currency         String
+  status           PaymentStatus @default(pending)
+  /// P2P chek rasmi (R2 kaliti)
+  receiptKey       String?
+  /// Telegram Stars: takroriy to'lovni oldini olish
+  telegramChargeId String?       @unique
+  note             String?
+  createdAt        DateTime      @default(now())
+  reviewedAt       DateTime?
+  reviewedBy       String?       @db.Uuid
+
+  @@index([status, createdAt])
+  @@index([userId])
+}
+
+model AiUsage {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String
+  tokens    Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}

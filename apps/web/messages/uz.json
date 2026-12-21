@@ -1,0 +1,21 @@
+{
+  "Meta": {
+    "title": "CVchi: 10 daqiqada professional CV",
+    "description": "Ro'yxatdan o'tmasdan professional CV yarating va PDF yoki Word formatida yuklab oling. O'zbek, rus va ingliz tillarida."
+  },
+  "Nav": { "templates": "Shablonlar", "pricing": "Narxlar", "login": "Kirish", "create": "CV yaratish" },
+  "Hero": {
+    "badge": "Bepul boshlang, ro'yxatdan o'tish shart emas",
+    "title": "Ish beruvchi o'qiydigan CV, 10 daqiqada",
+    "subtitle": "Ma'lumotlaringizni kiriting, shablonni tanlang va tayyor PDF'ni yuklab oling. Ishga olish tizimlari (ATS) ham o'qiy oladi.",
+    "cta": "CV yaratish, bepul",
+    "secondary": "Shablonlarni ko'rish"
+  },
+  "Steps": {
+    "title": "3 qadamda tayyor",
+    "s1": { "title": "Shablon tanlang", "text": "Rasmli yoki rasmsiz, klassik yoki zamonaviy." },
+    "s2": { "title": "Ma'lumot kiriting", "text": "Har maydonda namuna bor, o'ngda CV jonli ko'rinadi." },
+    "s3": { "title": "Yuklab oling", "text": "PDF yoki Word, A4 formatida, bir bosishda." }
+  },
+  "Footer": { "rights": "Barcha huquqlar himoyalangan." }
+}
