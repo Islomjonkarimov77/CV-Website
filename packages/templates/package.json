@@ -1,0 +1,42 @@
+{
+  "name": "@cv/templates",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./sample": {
+      "types": "./dist/sample.d.ts",
+      "default": "./dist/sample.js"
+    }
+  },
+  "files": [
+    "dist",
+    "fonts"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cv/schema": "workspace:*",
+    "@react-pdf/renderer": "^4.9.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "react": "^19",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  }
+}

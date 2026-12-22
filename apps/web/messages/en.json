@@ -1,0 +1,196 @@
+{
+  "Meta": {
+    "title": "CVchi: a professional CV in 10 minutes",
+    "description": "Build a professional CV without signing up and download it as PDF or Word. In Uzbek, Russian and English."
+  },
+  "Nav": {
+    "templates": "Templates",
+    "pricing": "Pricing",
+    "login": "Log in",
+    "create": "Create CV"
+  },
+  "Hero": {
+    "badge": "Start free, no sign-up needed",
+    "title": "A CV employers actually read, in 10 minutes",
+    "subtitle": "Fill in your details, pick a template and download a ready PDF. Applicant tracking systems (ATS) can read it too.",
+    "cta": "Create my CV for free",
+    "secondary": "Browse templates"
+  },
+  "Steps": {
+    "title": "Ready in 3 steps",
+    "s1": {
+      "title": "Pick a template",
+      "text": "With or without a photo, classic or modern."
+    },
+    "s2": {
+      "title": "Fill in your details",
+      "text": "Every field has an example, and the preview updates live."
+    },
+    "s3": {
+      "title": "Download",
+      "text": "PDF or Word, A4, in one click."
+    }
+  },
+  "Footer": {
+    "rights": "All rights reserved."
+  },
+  "Editor": {
+    "title": "CV editor",
+    "saved": "Saved",
+    "saving": "Saving...",
+    "back": "Back",
+    "next": "Next",
+    "download": "Download PDF",
+    "downloading": "Preparing...",
+    "preview": "Preview",
+    "edit": "Edit",
+    "completeness": "CV {score}% complete",
+    "previewLoading": "Preparing preview...",
+    "previewError": "Could not draw the preview. Refresh the page.",
+    "steps": {
+      "basics": "Personal details",
+      "summary": "Profile",
+      "design": "Design",
+      "sections": "Sections"
+    },
+    "basics": {
+      "intro": "Tell employers how to reach you.",
+      "fullName": "Full name",
+      "fullNamePh": "Malika Rahimova",
+      "headline": "Job title",
+      "headlinePh": "Frontend developer",
+      "email": "Email",
+      "emailPh": "name@gmail.com",
+      "emailError": "Invalid email, for example: name@gmail.com",
+      "phone": "Phone",
+      "phonePh": "+998 90 123 45 67",
+      "location": "City",
+      "locationPh": "Tashkent, Uzbekistan",
+      "photo": "Photo (optional)",
+      "photoHint": "For international companies a CV without a photo is recommended.",
+      "photoUpload": "Upload photo",
+      "photoRemove": "Remove",
+      "photoError": "Could not read the photo. Choose a JPEG or PNG.",
+      "links": "Links",
+      "linkLabel": "Label",
+      "linkLabelPh": "LinkedIn",
+      "linkUrl": "URL",
+      "linkUrlPh": "https://linkedin.com/in/name",
+      "linkAdd": "Add link",
+      "urlError": "The link must start with https://"
+    },
+    "summary": {
+      "intro": "In 2-4 sentences, say who you are, your experience and your strengths.",
+      "label": "Profile",
+      "placeholder": "Frontend developer with 3 years of experience. I build with React and TypeScript...",
+      "tip": "Tip: use numbers (\"3 years\", \"20+ projects\"). At least 50 characters."
+    },
+    "section": {
+      "add": "Add",
+      "empty": "Nothing here yet. Press \"Add\".",
+      "remove": "Remove",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "visible": "Show on CV",
+      "titleLabel": "Section name",
+      "removeSection": "Delete section",
+      "removeSectionConfirm": "The section and all its entries will be deleted.",
+      "cancel": "Cancel",
+      "addSection": "Add section",
+      "untitled": "Untitled entry",
+      "descriptionTip": "Start each achievement on a new line with \"-\" to make a list."
+    },
+    "fields": {
+      "position": "Position",
+      "positionPh": "Frontend developer",
+      "company": "Company",
+      "companyPh": "Uzum Market",
+      "location": "City",
+      "locationPh": "Tashkent",
+      "startDate": "Start",
+      "endDate": "End",
+      "current": "I work here now",
+      "description": "Description",
+      "descriptionPh": "- Made the page 40% faster\n- Led a team of 5",
+      "institution": "School",
+      "institutionPh": "TUIT",
+      "degree": "Degree",
+      "degreePh": "Bachelor",
+      "field": "Field of study",
+      "fieldPh": "Software engineering",
+      "skill": "Skill",
+      "skillPh": "React",
+      "level": "Level",
+      "levelNone": "Hide level",
+      "language": "Language",
+      "languagePh": "English",
+      "certificate": "Name",
+      "certificatePh": "IELTS 7.0",
+      "issuer": "Issued by",
+      "issuerPh": "British Council",
+      "date": "Date",
+      "url": "Link",
+      "project": "Project name",
+      "projectPh": "CV builder website",
+      "role": "Your role",
+      "rolePh": "Frontend",
+      "customTitle": "Title",
+      "customSubtitle": "Subtitle",
+      "customDate": "Date or period"
+    },
+    "languageLevels": {
+      "A1": "A1 Beginner",
+      "A2": "A2",
+      "B1": "B1 Intermediate",
+      "B2": "B2",
+      "C1": "C1 Advanced",
+      "C2": "C2 Proficient",
+      "native": "Native"
+    },
+    "sectionTypes": {
+      "experience": "Experience",
+      "education": "Education",
+      "skills": "Skills",
+      "languages": "Languages",
+      "certificates": "Certificates",
+      "projects": "Projects",
+      "custom": "Other section"
+    },
+    "design": {
+      "intro": "Pick a template, colour and font. Your details stay the same.",
+      "template": "Template",
+      "color": "Colour",
+      "font": "Font",
+      "paper": "Paper size",
+      "cvLanguage": "CV language",
+      "cvLanguageHint": "Dates and section names use this language.",
+      "premium": "Premium",
+      "premiumHint": "Premium template: downloading needs Premium.",
+      "templates": {
+        "classic": "Classic",
+        "minimal": "Minimal",
+        "modern": "Modern",
+        "creative": "Creative"
+      },
+      "withPhoto": "Photo",
+      "noPhoto": "No photo"
+    },
+    "hints": {
+      "fullName": "Add your name",
+      "headline": "Add your job title",
+      "email": "Add an email",
+      "phone": "Add a phone",
+      "summary": "Fill in your profile",
+      "experience": "Add experience",
+      "education": "Add education",
+      "skills": "Add skills",
+      "languages": "Add languages"
+    },
+    "downloadPremium": "This template is Premium. Unlock Premium or choose a free template.",
+    "downloadError": "Could not create the PDF. Please try again.",
+    "downloadDone": "PDF downloaded",
+    "newCv": "New CV",
+    "newCvConfirm": "The current draft will be deleted and an empty CV opened.",
+    "sample": "Fill with an example"
+  }
+}
