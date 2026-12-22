@@ -29,6 +29,8 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { CompletenessMeter } from "./completeness-meter";
 import { DownloadButton } from "./download-button";
+import { SyncIndicator } from "./sync-indicator";
+import { useServerSync } from "./use-server-sync";
 import { PdfPreview } from "./preview/pdf-preview";
 import { BasicsStep } from "./steps/basics-step";
 import { DesignStep } from "./steps/design-step";
@@ -45,6 +47,7 @@ export function EditorShell({ locale }: { locale: "uz" | "ru" | "en" }) {
 }
 
 function Editor({ locale }: { locale: "uz" | "ru" | "en" }) {
+  const sync = useServerSync();
   const t = useTranslations("Editor");
   const resume = useEditorStore((s) => s.resume);
   const sections = resume.content.sections;
@@ -97,6 +100,7 @@ function Editor({ locale }: { locale: "uz" | "ru" | "en" }) {
           <CompletenessMeter />
         </div>
         <div className="ml-auto flex items-center gap-1">
+          <SyncIndicator sync={sync} />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" aria-label="Menu">

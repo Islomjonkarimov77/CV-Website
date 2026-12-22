@@ -192,5 +192,60 @@
     "newCv": "Yangi CV",
     "newCvConfirm": "Joriy qoralama o'chiriladi va bo'sh CV ochiladi.",
     "sample": "Namuna bilan to'ldirish"
+  },
+  "Auth": {
+    "title": "Kirish",
+    "subtitle": "CV'laringizni saqlash, istalgan qurilmadan tahrirlash va premium uchun kiring.",
+    "google": "Google orqali kirish",
+    "telegram": "Telegram orqali kirish",
+    "or": "yoki",
+    "loading": "Yuklanmoqda...",
+    "noProviders": "Kirish hozircha sozlanmagan. Keyinroq urinib ko'ring.",
+    "error": "Kirib bo'lmadi. Qayta urinib ko'ring.",
+    "terms": "Kirish orqali siz maxfiylik siyosatiga rozilik bildirasiz.",
+    "logout": "Chiqish",
+    "account": "Kabinet",
+    "guestNote": "Ro'yxatdan o'tmasdan ham CV yaratishingiz mumkin."
+  },
+  "Dashboard": {
+    "title": "Mening CV'larim",
+    "new": "Yangi CV",
+    "empty": "Hali saqlangan CV yo'q.",
+    "emptyCta": "Birinchi CV'ni yaratish",
+    "open": "Ochish",
+    "duplicate": "Nusxa olish",
+    "delete": "O'chirish",
+    "deleteConfirm": "CV o'chiriladi. Bu amalni qaytarib bo'lmaydi.",
+    "cancel": "Bekor qilish",
+    "updated": "O'zgartirilgan: {date}",
+    "plan": {
+      "free": "Bepul tarif",
+      "premium": "Premium"
+    },
+    "limit": "Bepul tarifda 1 ta CV. Ko'proq uchun Premium.",
+    "deleted": "CV o'chirildi"
+  },
+  "Sync": {
+    "saveToAccount": "Akkauntga saqlash",
+    "savedToAccount": "CV akkauntingizga saqlandi",
+    "saving": "Saqlanmoqda...",
+    "saved": "Saqlandi",
+    "offline": "Saqlanmadi, qayta urinilmoqda",
+    "conflict": "CV boshqa joyda o'zgartirilgan. Eng so'nggi versiya yuklandi.",
+    "loginToSave": "Saqlash uchun kiring",
+    "local": "Brauzerda saqlangan",
+    "limit": "Bepul tarifda faqat 1 ta CV saqlanadi.",
+    "downloadWord": "Word (DOCX)",
+    "premiumDocx": "Word formati Premium'da mavjud."
+  },
+  "Templates": {
+    "title": "CV shablonlari",
+    "subtitle": "Hammasi ATS tizimlari o'qiy oladigan, chop etishga tayyor. Rang va shriftni keyin o'zgartirasiz.",
+    "use": "Shu shablon bilan boshlash",
+    "free": "Bepul",
+    "premium": "Premium",
+    "photo": "Rasm bilan",
+    "noPhoto": "Rasmsiz",
+    "twoCol": "2 ustun"
   }
 }

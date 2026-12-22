@@ -7,9 +7,23 @@ const envSchema = z.object({
   DATABASE_URL: z.string().url(),
   /** Frontend manzili (CORS va cookie uchun), vergul bilan bir nechta */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
+  /** Foydalanuvchi ko'radigan sayt manzili (OAuth qaytish manzili shu orqali, proxy bilan) */
+  PUBLIC_WEB_URL: z.string().url().default("http://localhost:3000"),
+  /** Access token imzosi uchun, kamida 32 belgi */
+  JWT_SECRET: z.string().min(32),
+  GOOGLE_CLIENT_ID: z.string().default(""),
+  GOOGLE_CLIENT_SECRET: z.string().default(""),
+  TELEGRAM_BOT_TOKEN: z.string().default(""),
+  TELEGRAM_BOT_USERNAME: z.string().default(""),
+  /** Vergul bilan Telegram ID'lar: shu foydalanuvchilar admin bo'ladi */
+  ADMIN_TELEGRAM_IDS: z.string().default(""),
 });
 
 export type Env = z.infer<typeof envSchema>;
+
+export const isProd = (env: Env) => env.NODE_ENV === "production";
+export const adminTelegramIds = (env: Env) =>
+  new Set(env.ADMIN_TELEGRAM_IDS.split(",").map((s) => s.trim()).filter(Boolean));
 
 /** Env noto'g'ri bo'lsa ilova umuman ishga tushmaydi va aniq xato chiqaradi. */
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {

@@ -3,13 +3,13 @@ import type { INestApplication } from "@nestjs/common";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createApp } from "../src/bootstrap.js";
-import { loadEnv } from "../src/config/env.js";
+import { testEnv } from "./helpers.js";
 
 describe("API (integration)", () => {
   let app: INestApplication;
 
   beforeAll(async () => {
-    app = await createApp(loadEnv());
+    app = await createApp(testEnv());
     await app.init();
   });
 

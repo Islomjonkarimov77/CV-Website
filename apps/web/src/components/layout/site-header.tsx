@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
+import { AccountMenu } from "@/features/auth/account-menu";
 import { LocaleSwitcher } from "./locale-switcher";
 
 export async function SiteHeader() {
@@ -15,9 +16,7 @@ export async function SiteHeader() {
         </Link>
         <nav className="flex items-center gap-1">
           <LocaleSwitcher />
-          <Button variant="ghost" size="sm" asChild className="hidden sm:inline-flex">
-            <Link href="/login">{t("login")}</Link>
-          </Button>
+          <AccountMenu loginLabel={t("login")} />
           <Button size="sm" asChild>
             <Link href="/editor">{t("create")}</Link>
           </Button>

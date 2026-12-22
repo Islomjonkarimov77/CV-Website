@@ -53,10 +53,16 @@ export interface EditorState {
   resume: Resume;
   /** Server bilan bog'langan CV id'si (kirgan foydalanuvchi uchun), mehmonda null */
   remoteId: string | null;
+  /** Serverdagi oxirgi ma'lum versiya (optimistik qulf uchun) */
+  remoteVersion: number;
+  /** Server bilan sinxronlangan oxirgi revision */
+  syncedRevision: number;
   /** Har o'zgarishda +1: avtosaqlash va ko'rinishni yangilash uchun */
   revision: number;
 
-  load: (resume: Resume, remoteId?: string | null) => void;
+  load: (resume: Resume, remote?: { id: string; version: number } | null) => void;
+  markSynced: (remote: { id: string; version: number }, revision: number) => void;
+  detach: () => void;
   reset: (locale: CvLocale) => void;
   setTitle: (title: string) => void;
   setLocale: (locale: CvLocale) => void;
@@ -91,10 +97,22 @@ export const useEditorStore = create<EditorState>()(
       return {
         resume: createEmptyResume("uz"),
         remoteId: null,
+        remoteVersion: 0,
         revision: 0,
+        syncedRevision: 0,
 
-        load: (resume, remoteId = null) => set((st) => ({ resume, remoteId, revision: st.revision + 1 })),
-        reset: (locale) => set((st) => ({ resume: createEmptyResume(locale), remoteId: null, revision: st.revision + 1 })),
+        load: (resume, remote = null) =>
+          set((st) => ({
+            resume,
+            remoteId: remote?.id ?? null,
+            remoteVersion: remote?.version ?? 0,
+            revision: st.revision + 1,
+            syncedRevision: st.revision + 1,
+          })),
+        markSynced: (remote, revision) => set({ remoteId: remote.id, remoteVersion: remote.version, syncedRevision: revision }),
+        detach: () => set({ remoteId: null, remoteVersion: 0 }),
+        reset: (locale) =>
+          set((st) => ({ resume: createEmptyResume(locale), remoteId: null, remoteVersion: 0, revision: st.revision + 1 })),
         setTitle: (title) => commit((r) => ({ ...r, title })),
         // CV tili almashganda standart bo'lim nomlari ham tarjima qilinadi (foydalanuvchi o'zgartirganlari qoladi)
         setLocale: (locale) =>
@@ -160,9 +178,10 @@ export const useEditorStore = create<EditorState>()(
     },
     {
       name: "cvchi-draft",
-      version: 1,
+      version: 2,
+      migrate: (state) => ({ remoteVersion: 0, ...(state as object) }) as never,
       storage: createJSONStorage(() => localStorage),
-      partialize: (st) => ({ resume: st.resume, remoteId: st.remoteId }),
+      partialize: (st) => ({ resume: st.resume, remoteId: st.remoteId, remoteVersion: st.remoteVersion }),
       // Saqlangan qoralama buzilgan bo'lsa (eski versiya, qo'lda o'zgartirilgan) bo'sh CV bilan boshlaymiz
       merge: (persisted, current) => {
         const p = persisted as Partial<EditorState> | undefined;
