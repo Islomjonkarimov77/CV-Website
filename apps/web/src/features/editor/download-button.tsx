@@ -1,31 +1,60 @@
 "use client";
 
-import { canUseTemplate } from "@cv/schema";
+import { canExportDocx, canUseTemplate } from "@cv/schema";
+import { ChevronDown, Download, FileText, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Download, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { useMe } from "@/features/auth/use-auth";
+import { api, apiBlob, json, type ResumeDto } from "@/lib/api";
+import { cn } from "@/lib/utils";
 import { downloadBlob, renderResumePdf, resumeFileName } from "./preview/render-pdf";
 import { useEditorStore } from "./store";
 
+/** Saqlanmagan o'zgarishlarni serverga yozib, eksport so'nggi variantdan bo'lishini ta'minlaydi. */
+async function flushToServer(): Promise<string> {
+  const st = useEditorStore.getState();
+  if (!st.remoteId) {
+    const dto = await api<ResumeDto>("/resumes", { method: "POST", body: json({ resume: st.resume }) });
+    st.markSynced({ id: dto.id, version: dto.version }, st.revision);
+    return dto.id;
+  }
+  if (st.revision !== st.syncedRevision) {
+    const dto = await api<ResumeDto>(`/resumes/${st.remoteId}`, {
+      method: "PUT",
+      body: json({ resume: st.resume, version: st.remoteVersion }),
+    });
+    st.markSynced({ id: dto.id, version: dto.version }, st.revision);
+  }
+  return st.remoteId;
+}
+
 /**
  * Bepul shablonlar PDF'i brauzerda yaratiladi (serverga yuk yo'q).
- * Premium shablonlar keyinroq server orqali, tarif tekshirilgan holda beriladi.
+ * Premium shablon va Word (DOCX) server orqali, tarif tekshirilgan holda beriladi.
  */
 export function DownloadButton({ className }: { className?: string }) {
   const t = useTranslations("Editor");
+  const ts = useTranslations("Sync");
+  const { data: me } = useMe();
+  const plan = me?.plan ?? "free";
   const [busy, setBusy] = useState(false);
 
-  async function onClick() {
+  async function run(format: "pdf" | "docx") {
     const resume = useEditorStore.getState().resume;
-    if (!canUseTemplate("free", resume.theme.templateId)) {
-      toast.info(t("downloadPremium"));
+    const needsServer = format === "docx" || !canUseTemplate("free", resume.theme.templateId);
+    if (needsServer && (format === "docx" ? !canExportDocx(plan) : !canUseTemplate(plan, resume.theme.templateId))) {
+      toast.info(format === "docx" ? ts("premiumDocx") : t("downloadPremium"));
       return;
     }
     setBusy(true);
     try {
-      downloadBlob(await renderResumePdf(resume), resumeFileName(resume, "pdf"));
+      const blob = needsServer
+        ? await apiBlob(`/resumes/${await flushToServer()}/export?format=${format}`)
+        : await renderResumePdf(resume);
+      downloadBlob(blob, resumeFileName(resume, format));
       toast.success(t("downloadDone"));
     } catch (err) {
       console.error(err);
@@ -36,9 +65,28 @@ export function DownloadButton({ className }: { className?: string }) {
   }
 
   return (
-    <Button onClick={onClick} disabled={busy} className={className}>
-      {busy ? <Loader2 className="animate-spin" /> : <Download />}
-      {busy ? t("downloading") : t("download")}
-    </Button>
+    <div className={cn("inline-flex", className)}>
+      <Button onClick={() => void run("pdf")} disabled={busy} className="flex-1 rounded-r-none">
+        {busy ? <Loader2 className="animate-spin" /> : <Download />}
+        {busy ? t("downloading") : t("download")}
+      </Button>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button disabled={busy} size="icon" className="rounded-l-none border-l border-primary-foreground/20" aria-label={ts("downloadWord")}>
+            <ChevronDown />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem onSelect={() => void run("pdf")}>
+            <Download />
+            PDF
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => void run("docx")}>
+            <FileText />
+            {ts("downloadWord")}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   );
 }

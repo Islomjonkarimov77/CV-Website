@@ -192,5 +192,60 @@
     "newCv": "New CV",
     "newCvConfirm": "The current draft will be deleted and an empty CV opened.",
     "sample": "Fill with an example"
+  },
+  "Auth": {
+    "title": "Log in",
+    "subtitle": "Log in to save your CVs, edit them on any device and get Premium.",
+    "google": "Continue with Google",
+    "telegram": "Continue with Telegram",
+    "or": "or",
+    "loading": "Loading...",
+    "noProviders": "Login is not set up yet. Please try later.",
+    "error": "Could not log in. Please try again.",
+    "terms": "By logging in you agree to the privacy policy.",
+    "logout": "Log out",
+    "account": "Dashboard",
+    "guestNote": "You can also build a CV without an account."
+  },
+  "Dashboard": {
+    "title": "My CVs",
+    "new": "New CV",
+    "empty": "No saved CVs yet.",
+    "emptyCta": "Create your first CV",
+    "open": "Open",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "deleteConfirm": "The CV will be deleted. This cannot be undone.",
+    "cancel": "Cancel",
+    "updated": "Updated: {date}",
+    "plan": {
+      "free": "Free plan",
+      "premium": "Premium"
+    },
+    "limit": "The free plan includes 1 CV. Get Premium for more.",
+    "deleted": "CV deleted"
+  },
+  "Sync": {
+    "saveToAccount": "Save to account",
+    "savedToAccount": "CV saved to your account",
+    "saving": "Saving...",
+    "saved": "Saved",
+    "offline": "Not saved, retrying",
+    "conflict": "This CV was changed elsewhere. The latest version was loaded.",
+    "loginToSave": "Log in to save",
+    "local": "Saved in this browser",
+    "limit": "The free plan saves only 1 CV.",
+    "downloadWord": "Word (DOCX)",
+    "premiumDocx": "Word format is available with Premium."
+  },
+  "Templates": {
+    "title": "CV templates",
+    "subtitle": "All are ATS-friendly and print-ready. You can change the colour and font later.",
+    "use": "Start with this template",
+    "free": "Free",
+    "premium": "Premium",
+    "photo": "With photo",
+    "noPhoto": "No photo",
+    "twoCol": "2 columns"
   }
 }
