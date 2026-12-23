@@ -13,7 +13,7 @@ export async function createApp(env: Env): Promise<INestApplication> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule.forRoot(env), {
     bufferLogs: false,
   });
-  app.set("trust proxy", 1);
+  app.set("trust proxy", env.TRUST_PROXY_HOPS);
   app.use(requestId);
   app.use(helmet());
   app.use(cookieParser());

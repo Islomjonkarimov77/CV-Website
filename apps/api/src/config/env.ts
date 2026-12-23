@@ -4,6 +4,8 @@ import { z } from "zod";
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().positive().default(4000),
+  /** Ishonchli proksilar soni: Render = 1, Vercel rewrite + Render = 2 (so'rovlar limiti haqiqiy IP bo'yicha bo'lishi uchun) */
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(1),
   DATABASE_URL: z.string().url(),
   /** Frontend manzili (CORS va cookie uchun), vergul bilan bir nechta */
   WEB_ORIGIN: z.string().default("http://localhost:3000"),
