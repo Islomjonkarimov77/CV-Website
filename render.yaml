@@ -1,0 +1,39 @@
+# Render Blueprint: CV sayti API'si (NestJS). Baza Neon'da (DATABASE_URL qo'lda kiritiladi).
+services:
+  - type: web
+    name: cvchi-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: NODE_ENV=development npx --yes pnpm@10.28.0 install --frozen-lockfile && npx --yes pnpm@10.28.0 turbo run build --filter=@cv/api
+    startCommand: cd apps/api && npx prisma migrate deploy && node dist/main.js
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    buildFilter:
+      paths: [apps/api/**, packages/**, pnpm-lock.yaml, render.yaml]
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY_HOPS
+        value: "2"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: WEB_ORIGIN
+        value: https://cv-website-nine-iota.vercel.app
+      - key: PUBLIC_WEB_URL
+        value: https://cv-website-nine-iota.vercel.app
+      - key: DATABASE_URL
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_USERNAME
+        sync: false
+      - key: ADMIN_TELEGRAM_IDS
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
