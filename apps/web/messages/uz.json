@@ -246,7 +246,10 @@
     "downloadWord": "Word (DOCX)",
     "premiumDocx": "Word formati Premium'da mavjud.",
     "downloadPng": "Rasm (PNG)",
-    "premiumCta": "Premium"
+    "premiumCta": "Premium",
+    "sendTelegram": "Telegram'ga yuborish",
+    "telegramSent": "CV Telegram'ingizga yuborildi.",
+    "telegramStart": "Avval botimizni oching va /start bosing, keyin qayta urinib ko'ring."
   },
   "Templates": {
     "title": "CV shablonlari",

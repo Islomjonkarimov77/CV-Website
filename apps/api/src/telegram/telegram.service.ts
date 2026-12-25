@@ -74,6 +74,27 @@ export class TelegramService implements OnApplicationBootstrap {
     }
   }
 
+  /** Fayl yuborish (CV PDF). Xato bo'lsa tashlaydi: chaqiruvchi foydalanuvchiga aytishi kerak. */
+  async sendDocument(chatId: number | string | bigint, file: Buffer, fileName: string, mime: string, caption: string) {
+    if (!this.enabled) throw new Error("Telegram bot sozlanmagan");
+    if (this.env.NODE_ENV === "test") {
+      this.sent.push({ method: "sendDocument", params: { chat_id: String(chatId), fileName, caption } });
+      return;
+    }
+    const form = new FormData();
+    form.set("chat_id", String(chatId));
+    form.set("caption", caption);
+    form.set("parse_mode", "HTML");
+    form.set("document", new Blob([new Uint8Array(file)], { type: mime }), fileName);
+    const res = await fetch(`https://api.telegram.org/bot${this.env.TELEGRAM_BOT_TOKEN}/sendDocument`, {
+      method: "POST",
+      body: form,
+      signal: AbortSignal.timeout(30_000),
+    });
+    const data = (await res.json()) as { ok: boolean; description?: string; error_code?: number };
+    if (!data.ok) throw Object.assign(new Error(data.description ?? "sendDocument failed"), { code: data.error_code });
+  }
+
   async sendPhoto(chatId: number | string | bigint, photo: Buffer, mime: string, caption: string, keyboard?: InlineKeyboard) {
     if (!this.enabled) return;
     if (this.env.NODE_ENV === "test") {

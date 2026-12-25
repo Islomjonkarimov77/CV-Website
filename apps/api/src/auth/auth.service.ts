@@ -11,6 +11,8 @@ export interface PublicUser {
   email: string | null;
   avatarUrl: string | null;
   telegramUsername: string | null;
+  /** Telegram orqali bog'langan: bot CV yubora oladi */
+  hasTelegram: boolean;
   plan: User["plan"];
   role: User["role"];
 }
@@ -22,6 +24,7 @@ export function toPublicUser(u: User): PublicUser {
     email: u.email,
     avatarUrl: u.avatarUrl,
     telegramUsername: u.telegramUsername,
+    hasTelegram: u.telegramId !== null,
     plan: u.plan,
     role: u.role,
   };

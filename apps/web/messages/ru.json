@@ -246,7 +246,10 @@
     "downloadWord": "Word (DOCX)",
     "premiumDocx": "Формат Word доступен в Premium.",
     "downloadPng": "Картинка (PNG)",
-    "premiumCta": "Premium"
+    "premiumCta": "Premium",
+    "sendTelegram": "Отправить в Telegram",
+    "telegramSent": "Резюме отправлено вам в Telegram.",
+    "telegramStart": "Сначала откройте нашего бота и нажмите /start, затем попробуйте снова."
   },
   "Templates": {
     "title": "Шаблоны резюме",
