@@ -25,6 +25,12 @@ const envSchema = z.object({
   /** Karta orqali (P2P) to'lov: karta raqami va egasining ismi. Bo'sh bo'lsa P2P o'chiq. */
   P2P_CARD_NUMBER: z.string().default(""),
   P2P_CARD_HOLDER: z.string().default(""),
+  /** AI yordamchi (Premium). Bo'sh bo'lsa AI tugmalari "tez orada" bo'lib turadi. */
+  GEMINI_API_KEY: z.string().default(""),
+  /** Vergul bilan modellar: birinchisi band bo'lsa keyingisi ishlatiladi */
+  GEMINI_MODELS: z.string().default("gemini-3.6-flash,gemini-3.5-flash-lite"),
+  /** Bitta foydalanuvchi uchun kunlik AI so'rovlar chegarasi */
+  AI_DAILY_LIMIT: z.coerce.number().int().positive().default(60),
 });
 
 export type Env = z.infer<typeof envSchema>;

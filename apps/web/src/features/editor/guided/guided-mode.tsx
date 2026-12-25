@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
+import { AiButton } from "../ai-button";
 import { DownloadButton } from "../download-button";
 import { TextField } from "../form-fields";
 import { ItemForm } from "../item-forms";
@@ -182,6 +183,7 @@ function Question({ id, onFinish }: { id: QuestionId; onFinish: () => void }) {
             rows={5}
             maxLength={2000}
             hint={te("summary.tip")}
+            action={<AiButton kind="summary" value={summary} onChange={setSummary} />}
           />
           <p className="text-xs font-medium text-muted-foreground">{t("summaryStarters")}</p>
           <Chips

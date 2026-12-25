@@ -434,5 +434,23 @@
     "rejected": "Rad etildi",
     "error": "Xatolik. Sahifani yangilang.",
     "forbidden": "Bu sahifa faqat admin uchun."
+  },
+  "Ai": {
+    "button": "AI",
+    "working": "Yozilmoqda...",
+    "improveSummary": "Professional qilib qayta yozish",
+    "improveDescription": "Yutuqlar ro'yxatiga aylantirish",
+    "translate": {
+      "en": "Ingliz tiliga tarjima",
+      "ru": "Rus tiliga tarjima",
+      "uz": "O'zbek tiliga tarjima"
+    },
+    "done": "Tayyor! Matn yangilandi.",
+    "undo": "Bekor qilish",
+    "premium": "AI yordamchi Premium foydalanuvchilar uchun.",
+    "empty": "Avval bir-ikki gap yozing, AI uni yaxshilaydi.",
+    "limit": "Bugungi AI chegarasi tugadi. Ertaga yana urinib ko'ring.",
+    "busy": "AI hozir band. Bir daqiqadan so'ng qayta urinib ko'ring.",
+    "error": "AI ishlamadi. Qayta urinib ko'ring."
   }
 }
