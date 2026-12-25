@@ -195,7 +195,9 @@
     "downloadDone": "PDF downloaded",
     "newCv": "New CV",
     "newCvConfirm": "The current draft will be deleted and an empty CV opened.",
-    "sample": "Fill with an example"
+    "sample": "Fill with an example",
+    "modeGuided": "Simple mode",
+    "modeFull": "Full mode"
   },
   "Auth": {
     "title": "Log in",
@@ -252,5 +254,116 @@
     "photo": "With photo",
     "noPhoto": "No photo",
     "twoCol": "2 columns"
+  },
+  "Guided": {
+    "progress": "Question {current} of {total}",
+    "progressLabel": "Progress",
+    "skip": "Skip",
+    "back": "Back",
+    "next": "Next",
+    "add": "Add",
+    "remove": "Remove",
+    "addFirst": "Add",
+    "addAnother": "Add another",
+    "entry": "Entry {n}",
+    "suggested": "Quick picks",
+    "addLanguage": "Add a language",
+    "skillPh": "e.g. Excel (press Enter)",
+    "summaryStarters": "Ready-made starters:",
+    "hasExperience": "Yes, I have worked",
+    "noExperience": "No, not yet",
+    "noExperienceTip": "No problem! Education, projects and skills will fill your CV. The Student template is made for you.",
+    "doneText": "Your CV is ready. Download it as PDF, image or Word. Open full mode for detailed edits.",
+    "openFull": "Edit in full mode",
+    "headlineChips": [
+      "Sales manager",
+      "Accountant",
+      "Teacher",
+      "Developer",
+      "Operator",
+      "Driver",
+      "Administrator",
+      "Student"
+    ],
+    "cityChips": [
+      "Tashkent",
+      "Samarkand",
+      "Bukhara",
+      "Namangan",
+      "Andijan",
+      "Fergana",
+      "Karshi",
+      "Nukus"
+    ],
+    "skillChips": [
+      "MS Office",
+      "Excel",
+      "Teamwork",
+      "Communication",
+      "Time management",
+      "1C",
+      "Photoshop",
+      "Customer service"
+    ],
+    "languageChips": [
+      "Uzbek",
+      "Russian",
+      "English",
+      "Turkish",
+      "Korean",
+      "German"
+    ],
+    "summaryChips": [
+      "Responsible professional and a fast learner.",
+      "I enjoy teamwork and learning new things.",
+      "I communicate with customers clearly and politely.",
+      "Results-driven and good at managing my time."
+    ],
+    "q": {
+      "name": {
+        "title": "What is your full name?",
+        "hint": "It appears in large letters at the top of your CV."
+      },
+      "headline": {
+        "title": "Which position are you applying for?",
+        "hint": "Type it or pick one below."
+      },
+      "contacts": {
+        "title": "How can employers reach you?",
+        "hint": "Phone and email: employers will contact you here."
+      },
+      "location": {
+        "title": "Which city do you live in?",
+        "hint": "No full address needed, the city is enough."
+      },
+      "experience": {
+        "title": "Do you have work experience?",
+        "hint": "Start with your latest job. Briefly describe what you did."
+      },
+      "education": {
+        "title": "Where did you study?",
+        "hint": "University, college or school. If you study there now, turn on \"I work here now\"."
+      },
+      "skills": {
+        "title": "What are you good at?",
+        "hint": "Type a skill and press Enter, or pick from the list."
+      },
+      "languages": {
+        "title": "Which languages do you speak?",
+        "hint": "Pick a language and set your level."
+      },
+      "summary": {
+        "title": "2-3 sentences about you",
+        "hint": "Who are you and what are you good at? You can use the starters."
+      },
+      "design": {
+        "title": "How should your CV look?",
+        "hint": "Pick a template and color. You see it on the right instantly."
+      },
+      "done": {
+        "title": "Congratulations, your CV is ready!",
+        "hint": "You can download it now."
+      }
+    }
   }
 }

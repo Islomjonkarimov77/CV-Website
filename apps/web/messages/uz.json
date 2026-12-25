@@ -195,7 +195,9 @@
     "downloadDone": "PDF yuklab olindi",
     "newCv": "Yangi CV",
     "newCvConfirm": "Joriy qoralama o'chiriladi va bo'sh CV ochiladi.",
-    "sample": "Namuna bilan to'ldirish"
+    "sample": "Namuna bilan to'ldirish",
+    "modeGuided": "Oddiy rejim",
+    "modeFull": "To'liq rejim"
   },
   "Auth": {
     "title": "Kirish",
@@ -252,5 +254,116 @@
     "photo": "Rasm bilan",
     "noPhoto": "Rasmsiz",
     "twoCol": "2 ustun"
+  },
+  "Guided": {
+    "progress": "{current}-savol / {total}",
+    "progressLabel": "To'ldirish jarayoni",
+    "skip": "O'tkazib yuborish",
+    "back": "Orqaga",
+    "next": "Keyingi",
+    "add": "Qo'shish",
+    "remove": "O'chirish",
+    "addFirst": "Qo'shish",
+    "addAnother": "Yana bittasini qo'shish",
+    "entry": "{n}-yozuv",
+    "suggested": "Tez tanlash",
+    "addLanguage": "Yana til qo'shish",
+    "skillPh": "Masalan: Excel (Enter bosing)",
+    "summaryStarters": "Boshlash uchun tayyor gaplar:",
+    "hasExperience": "Ha, ishlaganman",
+    "noExperience": "Yo'q, hali ishlamaganman",
+    "noExperienceTip": "Hechqisi yo'q! Ta'lim, loyihalar va ko'nikmalaringiz CV'ni to'ldiradi. Talaba shabloni aynan siz uchun.",
+    "doneText": "CV'ingiz tayyor. Uni PDF, rasm yoki Word qilib yuklab oling. Batafsil o'zgartirish uchun to'liq rejimni oching.",
+    "openFull": "To'liq rejimda tahrirlash",
+    "headlineChips": [
+      "Sotuv menejeri",
+      "Buxgalter",
+      "O'qituvchi",
+      "Dasturchi",
+      "Operator",
+      "Haydovchi",
+      "Administrator",
+      "Talaba"
+    ],
+    "cityChips": [
+      "Toshkent",
+      "Samarqand",
+      "Buxoro",
+      "Namangan",
+      "Andijon",
+      "Farg'ona",
+      "Qarshi",
+      "Nukus"
+    ],
+    "skillChips": [
+      "MS Office",
+      "Excel",
+      "Jamoada ishlash",
+      "Muloqot",
+      "Vaqtni boshqarish",
+      "1C",
+      "Photoshop",
+      "Mijozlar bilan ishlash"
+    ],
+    "languageChips": [
+      "O'zbek tili",
+      "Rus tili",
+      "Ingliz tili",
+      "Turk tili",
+      "Koreys tili",
+      "Nemis tili"
+    ],
+    "summaryChips": [
+      "Mas'uliyatli va tez o'rganadigan mutaxassisman.",
+      "Jamoada ishlashni va yangi bilimlarni yoqtiraman.",
+      "Mijozlar bilan samimiy va aniq muloqot qilaman.",
+      "Natijaga yo'naltirilgan, vaqtni to'g'ri taqsimlay olaman."
+    ],
+    "q": {
+      "name": {
+        "title": "Ismingiz va familiyangiz?",
+        "hint": "CV'ning eng yuqorisida katta harflarda chiqadi."
+      },
+      "headline": {
+        "title": "Qaysi lavozimda ishlamoqchisiz?",
+        "hint": "Yozing yoki pastdagilardan birini tanlang."
+      },
+      "contacts": {
+        "title": "Siz bilan qanday bog'lanishadi?",
+        "hint": "Telefon raqam va email. Ish beruvchi shu orqali qo'ng'iroq qiladi."
+      },
+      "location": {
+        "title": "Qaysi shaharda yashaysiz?",
+        "hint": "To'liq manzil shart emas, shahar yetarli."
+      },
+      "experience": {
+        "title": "Ish tajribangiz bormi?",
+        "hint": "Oxirgi ish joyingizdan boshlang. Tavsifda nima qilganingizni qisqa yozing."
+      },
+      "education": {
+        "title": "Qayerda o'qigansiz?",
+        "hint": "Universitet, kollej yoki maktab. Hozir o'qiyotgan bo'lsangiz, \"Hozir shu yerda\" ni yoqing."
+      },
+      "skills": {
+        "title": "Nimalarni yaxshi qila olasiz?",
+        "hint": "Ko'nikmalarni yozib Enter bosing yoki tayyorlaridan tanlang."
+      },
+      "languages": {
+        "title": "Qaysi tillarni bilasiz?",
+        "hint": "Tilni tanlang va darajasini belgilang."
+      },
+      "summary": {
+        "title": "O'zingiz haqingizda 2-3 gap",
+        "hint": "Kimsiz va nimada kuchlisiz? Tayyor gaplardan ham foydalanishingiz mumkin."
+      },
+      "design": {
+        "title": "CV qanday ko'rinsin?",
+        "hint": "Shablon va rangni tanlang. O'ng tomonda darhol ko'rasiz."
+      },
+      "done": {
+        "title": "Tabriklaymiz, CV tayyor!",
+        "hint": "Endi uni yuklab olishingiz mumkin."
+      }
+    }
   }
 }
