@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useMe } from "@/features/auth/use-auth";
 import { api, apiBlob, json, type ResumeDto } from "@/lib/api";
+import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { downloadBlob, pdfToPng, renderResumePdf, resumeFileName } from "./preview/render-pdf";
 import { useEditorStore } from "./store";
@@ -41,12 +42,15 @@ export function DownloadButton({ className }: { className?: string }) {
   const { data: me } = useMe();
   const plan = me?.plan ?? "free";
   const [busy, setBusy] = useState(false);
+  const router = useRouter();
 
   async function run(format: "pdf" | "docx" | "png") {
     const resume = useEditorStore.getState().resume;
     const needsServer = format === "docx" || !canUseTemplate("free", resume.theme.templateId);
     if (needsServer && (format === "docx" ? !canExportDocx(plan) : !canUseTemplate(plan, resume.theme.templateId))) {
-      toast.info(format === "docx" ? ts("premiumDocx") : t("downloadPremium"));
+      toast.info(format === "docx" ? ts("premiumDocx") : t("downloadPremium"), {
+        action: { label: ts("premiumCta"), onClick: () => router.push("/premium") },
+      });
       return;
     }
     setBusy(true);

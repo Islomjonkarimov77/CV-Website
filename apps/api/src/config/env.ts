@@ -19,6 +19,12 @@ const envSchema = z.object({
   TELEGRAM_BOT_USERNAME: z.string().default(""),
   /** Vergul bilan Telegram ID'lar: shu foydalanuvchilar admin bo'ladi */
   ADMIN_TELEGRAM_IDS: z.string().default(""),
+  /** API'ning tashqi manzili (Telegram webhook uchun). Render o'zi RENDER_EXTERNAL_URL beradi. */
+  PUBLIC_API_URL: z.string().default(""),
+  RENDER_EXTERNAL_URL: z.string().default(""),
+  /** Karta orqali (P2P) to'lov: karta raqami va egasining ismi. Bo'sh bo'lsa P2P o'chiq. */
+  P2P_CARD_NUMBER: z.string().default(""),
+  P2P_CARD_HOLDER: z.string().default(""),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -26,6 +32,8 @@ export type Env = z.infer<typeof envSchema>;
 export const isProd = (env: Env) => env.NODE_ENV === "production";
 export const adminTelegramIds = (env: Env) =>
   new Set(env.ADMIN_TELEGRAM_IDS.split(",").map((s) => s.trim()).filter(Boolean));
+
+export const publicApiUrl = (env: Env) => (env.PUBLIC_API_URL || env.RENDER_EXTERNAL_URL).replace(/\/+$/, "");
 
 /** Env noto'g'ri bo'lsa ilova umuman ishga tushmaydi va aniq xato chiqaradi. */
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {

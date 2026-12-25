@@ -887,6 +887,8 @@ export const PaymentScalarFieldEnum = {
   currency: 'currency',
   status: 'status',
   receiptKey: 'receiptKey',
+  receiptData: 'receiptData',
+  receiptMime: 'receiptMime',
   telegramChargeId: 'telegramChargeId',
   note: 'note',
   createdAt: 'createdAt',
@@ -1077,6 +1079,20 @@ export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'PaymentStatus[]'
  */
 export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes'
+ */
+export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes[]'
+ */
+export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
     
 
 

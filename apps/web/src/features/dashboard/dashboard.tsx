@@ -59,7 +59,9 @@ export function Dashboard() {
   const duplicate = useMutation({
     mutationFn: (id: string) => api<ResumeDto>(`/resumes/${id}/duplicate`, { method: "POST" }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["resumes"] }),
-    onError: (err) => toast.error(err instanceof ApiError && err.code === "PLAN_LIMIT_RESUMES" ? t("limit") : ts("offline")),
+    onError: (err) => err instanceof ApiError && err.code === "PLAN_LIMIT_RESUMES"
+        ? toast.info(t("limit"), { action: { label: ts("premiumCta"), onClick: () => router.push("/premium") } })
+        : toast.error(ts("offline")),
   });
 
   const remove = useMutation({
@@ -73,7 +75,7 @@ export function Dashboard() {
 
   function createNew() {
     if (me && list.data && !canCreateResume(me.plan, list.data.length)) {
-      toast.info(t("limit"));
+      toast.info(t("limit"), { action: { label: ts("premiumCta"), onClick: () => router.push("/premium") } });
       return;
     }
     useEditorStore.getState().load(createEmptyResume(locale));

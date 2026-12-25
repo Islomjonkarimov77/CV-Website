@@ -37,3 +37,8 @@ services:
         sync: false
       - key: GOOGLE_CLIENT_SECRET
         sync: false
+      # Karta orqali to'lov (P2P): karta raqami va egasi. Bo'sh bo'lsa karta usuli ko'rinmaydi.
+      - key: P2P_CARD_NUMBER
+        sync: false
+      - key: P2P_CARD_HOLDER
+        sync: false

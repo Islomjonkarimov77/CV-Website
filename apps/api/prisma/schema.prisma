@@ -89,8 +89,11 @@ model Payment {
   amount           Int
   currency         String
   status           PaymentStatus @default(pending)
-  /// P2P chek rasmi (R2 kaliti)
+  /// P2P chek rasmi (R2 kaliti, hozircha ishlatilmaydi)
   receiptKey       String?
+  /// P2P chek rasmi bazada (brauzerda kichraytirilgan, ~300 KB gacha)
+  receiptData      Bytes?
+  receiptMime      String?
   /// Telegram Stars: takroriy to'lovni oldini olish
   telegramChargeId String?       @unique
   note             String?

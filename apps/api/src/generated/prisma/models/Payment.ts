@@ -42,6 +42,8 @@ export type PaymentMinAggregateOutputType = {
   currency: string | null
   status: $Enums.PaymentStatus | null
   receiptKey: string | null
+  receiptData: runtime.Bytes | null
+  receiptMime: string | null
   telegramChargeId: string | null
   note: string | null
   createdAt: Date | null
@@ -57,6 +59,8 @@ export type PaymentMaxAggregateOutputType = {
   currency: string | null
   status: $Enums.PaymentStatus | null
   receiptKey: string | null
+  receiptData: runtime.Bytes | null
+  receiptMime: string | null
   telegramChargeId: string | null
   note: string | null
   createdAt: Date | null
@@ -72,6 +76,8 @@ export type PaymentCountAggregateOutputType = {
   currency: number
   status: number
   receiptKey: number
+  receiptData: number
+  receiptMime: number
   telegramChargeId: number
   note: number
   createdAt: number
@@ -97,6 +103,8 @@ export type PaymentMinAggregateInputType = {
   currency?: true
   status?: true
   receiptKey?: true
+  receiptData?: true
+  receiptMime?: true
   telegramChargeId?: true
   note?: true
   createdAt?: true
@@ -112,6 +120,8 @@ export type PaymentMaxAggregateInputType = {
   currency?: true
   status?: true
   receiptKey?: true
+  receiptData?: true
+  receiptMime?: true
   telegramChargeId?: true
   note?: true
   createdAt?: true
@@ -127,6 +137,8 @@ export type PaymentCountAggregateInputType = {
   currency?: true
   status?: true
   receiptKey?: true
+  receiptData?: true
+  receiptMime?: true
   telegramChargeId?: true
   note?: true
   createdAt?: true
@@ -229,6 +241,8 @@ export type PaymentGroupByOutputType = {
   currency: string
   status: $Enums.PaymentStatus
   receiptKey: string | null
+  receiptData: runtime.Bytes | null
+  receiptMime: string | null
   telegramChargeId: string | null
   note: string | null
   createdAt: Date
@@ -267,6 +281,8 @@ export type PaymentWhereInput = {
   currency?: Prisma.StringFilter<"Payment"> | string
   status?: Prisma.EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
   receiptKey?: Prisma.StringNullableFilter<"Payment"> | string | null
+  receiptData?: Prisma.BytesNullableFilter<"Payment"> | runtime.Bytes | null
+  receiptMime?: Prisma.StringNullableFilter<"Payment"> | string | null
   telegramChargeId?: Prisma.StringNullableFilter<"Payment"> | string | null
   note?: Prisma.StringNullableFilter<"Payment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
@@ -283,6 +299,8 @@ export type PaymentOrderByWithRelationInput = {
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   receiptKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptData?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptMime?: Prisma.SortOrderInput | Prisma.SortOrder
   telegramChargeId?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -303,6 +321,8 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   currency?: Prisma.StringFilter<"Payment"> | string
   status?: Prisma.EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
   receiptKey?: Prisma.StringNullableFilter<"Payment"> | string | null
+  receiptData?: Prisma.BytesNullableFilter<"Payment"> | runtime.Bytes | null
+  receiptMime?: Prisma.StringNullableFilter<"Payment"> | string | null
   note?: Prisma.StringNullableFilter<"Payment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   reviewedAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
@@ -318,6 +338,8 @@ export type PaymentOrderByWithAggregationInput = {
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   receiptKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptData?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptMime?: Prisma.SortOrderInput | Prisma.SortOrder
   telegramChargeId?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -341,6 +363,8 @@ export type PaymentScalarWhereWithAggregatesInput = {
   currency?: Prisma.StringWithAggregatesFilter<"Payment"> | string
   status?: Prisma.EnumPaymentStatusWithAggregatesFilter<"Payment"> | $Enums.PaymentStatus
   receiptKey?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
+  receiptData?: Prisma.BytesNullableWithAggregatesFilter<"Payment"> | runtime.Bytes | null
+  receiptMime?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   telegramChargeId?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   note?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Payment"> | Date | string
@@ -355,6 +379,8 @@ export type PaymentCreateInput = {
   currency: string
   status?: $Enums.PaymentStatus
   receiptKey?: string | null
+  receiptData?: runtime.Bytes | null
+  receiptMime?: string | null
   telegramChargeId?: string | null
   note?: string | null
   createdAt?: Date | string
@@ -371,6 +397,8 @@ export type PaymentUncheckedCreateInput = {
   currency: string
   status?: $Enums.PaymentStatus
   receiptKey?: string | null
+  receiptData?: runtime.Bytes | null
+  receiptMime?: string | null
   telegramChargeId?: string | null
   note?: string | null
   createdAt?: Date | string
@@ -385,6 +413,8 @@ export type PaymentUpdateInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -401,6 +431,8 @@ export type PaymentUncheckedUpdateInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -416,6 +448,8 @@ export type PaymentCreateManyInput = {
   currency: string
   status?: $Enums.PaymentStatus
   receiptKey?: string | null
+  receiptData?: runtime.Bytes | null
+  receiptMime?: string | null
   telegramChargeId?: string | null
   note?: string | null
   createdAt?: Date | string
@@ -430,6 +464,8 @@ export type PaymentUpdateManyMutationInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -445,6 +481,8 @@ export type PaymentUncheckedUpdateManyInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -470,6 +508,8 @@ export type PaymentCountOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   receiptKey?: Prisma.SortOrder
+  receiptData?: Prisma.SortOrder
+  receiptMime?: Prisma.SortOrder
   telegramChargeId?: Prisma.SortOrder
   note?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -489,6 +529,8 @@ export type PaymentMaxOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   receiptKey?: Prisma.SortOrder
+  receiptData?: Prisma.SortOrder
+  receiptMime?: Prisma.SortOrder
   telegramChargeId?: Prisma.SortOrder
   note?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -504,6 +546,8 @@ export type PaymentMinOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   status?: Prisma.SortOrder
   receiptKey?: Prisma.SortOrder
+  receiptData?: Prisma.SortOrder
+  receiptMime?: Prisma.SortOrder
   telegramChargeId?: Prisma.SortOrder
   note?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -565,6 +609,10 @@ export type EnumPaymentStatusFieldUpdateOperationsInput = {
   set?: $Enums.PaymentStatus
 }
 
+export type NullableBytesFieldUpdateOperationsInput = {
+  set?: runtime.Bytes | null
+}
+
 export type PaymentCreateWithoutUserInput = {
   id?: string
   method: $Enums.PaymentMethod
@@ -572,6 +620,8 @@ export type PaymentCreateWithoutUserInput = {
   currency: string
   status?: $Enums.PaymentStatus
   receiptKey?: string | null
+  receiptData?: runtime.Bytes | null
+  receiptMime?: string | null
   telegramChargeId?: string | null
   note?: string | null
   createdAt?: Date | string
@@ -586,6 +636,8 @@ export type PaymentUncheckedCreateWithoutUserInput = {
   currency: string
   status?: $Enums.PaymentStatus
   receiptKey?: string | null
+  receiptData?: runtime.Bytes | null
+  receiptMime?: string | null
   telegramChargeId?: string | null
   note?: string | null
   createdAt?: Date | string
@@ -630,6 +682,8 @@ export type PaymentScalarWhereInput = {
   currency?: Prisma.StringFilter<"Payment"> | string
   status?: Prisma.EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
   receiptKey?: Prisma.StringNullableFilter<"Payment"> | string | null
+  receiptData?: Prisma.BytesNullableFilter<"Payment"> | runtime.Bytes | null
+  receiptMime?: Prisma.StringNullableFilter<"Payment"> | string | null
   telegramChargeId?: Prisma.StringNullableFilter<"Payment"> | string | null
   note?: Prisma.StringNullableFilter<"Payment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
@@ -644,6 +698,8 @@ export type PaymentCreateManyUserInput = {
   currency: string
   status?: $Enums.PaymentStatus
   receiptKey?: string | null
+  receiptData?: runtime.Bytes | null
+  receiptMime?: string | null
   telegramChargeId?: string | null
   note?: string | null
   createdAt?: Date | string
@@ -658,6 +714,8 @@ export type PaymentUpdateWithoutUserInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -672,6 +730,8 @@ export type PaymentUncheckedUpdateWithoutUserInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -686,6 +746,8 @@ export type PaymentUncheckedUpdateManyWithoutUserInput = {
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
+  receiptMime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   telegramChargeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -703,6 +765,8 @@ export type PaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   currency?: boolean
   status?: boolean
   receiptKey?: boolean
+  receiptData?: boolean
+  receiptMime?: boolean
   telegramChargeId?: boolean
   note?: boolean
   createdAt?: boolean
@@ -719,6 +783,8 @@ export type PaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   currency?: boolean
   status?: boolean
   receiptKey?: boolean
+  receiptData?: boolean
+  receiptMime?: boolean
   telegramChargeId?: boolean
   note?: boolean
   createdAt?: boolean
@@ -735,6 +801,8 @@ export type PaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   currency?: boolean
   status?: boolean
   receiptKey?: boolean
+  receiptData?: boolean
+  receiptMime?: boolean
   telegramChargeId?: boolean
   note?: boolean
   createdAt?: boolean
@@ -751,6 +819,8 @@ export type PaymentSelectScalar = {
   currency?: boolean
   status?: boolean
   receiptKey?: boolean
+  receiptData?: boolean
+  receiptMime?: boolean
   telegramChargeId?: boolean
   note?: boolean
   createdAt?: boolean
@@ -758,7 +828,7 @@ export type PaymentSelectScalar = {
   reviewedBy?: boolean
 }
 
-export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "method" | "amount" | "currency" | "status" | "receiptKey" | "telegramChargeId" | "note" | "createdAt" | "reviewedAt" | "reviewedBy", ExtArgs["result"]["payment"]>
+export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "method" | "amount" | "currency" | "status" | "receiptKey" | "receiptData" | "receiptMime" | "telegramChargeId" | "note" | "createdAt" | "reviewedAt" | "reviewedBy", ExtArgs["result"]["payment"]>
 export type PaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -782,9 +852,14 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     currency: string
     status: $Enums.PaymentStatus
     /**
-     * P2P chek rasmi (R2 kaliti)
+     * P2P chek rasmi (R2 kaliti, hozircha ishlatilmaydi)
      */
     receiptKey: string | null
+    /**
+     * P2P chek rasmi bazada (brauzerda kichraytirilgan, ~300 KB gacha)
+     */
+    receiptData: runtime.Bytes | null
+    receiptMime: string | null
     /**
      * Telegram Stars: takroriy to'lovni oldini olish
      */
@@ -1224,6 +1299,8 @@ export interface PaymentFieldRefs {
   readonly currency: Prisma.FieldRef<"Payment", 'String'>
   readonly status: Prisma.FieldRef<"Payment", 'PaymentStatus'>
   readonly receiptKey: Prisma.FieldRef<"Payment", 'String'>
+  readonly receiptData: Prisma.FieldRef<"Payment", 'Bytes'>
+  readonly receiptMime: Prisma.FieldRef<"Payment", 'String'>
   readonly telegramChargeId: Prisma.FieldRef<"Payment", 'String'>
   readonly note: Prisma.FieldRef<"Payment", 'String'>
   readonly createdAt: Prisma.FieldRef<"Payment", 'DateTime'>
