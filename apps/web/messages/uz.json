@@ -211,7 +211,9 @@
     "terms": "Kirish orqali siz maxfiylik siyosatiga rozilik bildirasiz.",
     "logout": "Chiqish",
     "account": "Kabinet",
-    "guestNote": "Ro'yxatdan o'tmasdan ham CV yaratishingiz mumkin."
+    "guestNote": "Ro'yxatdan o'tmasdan ham CV yaratishingiz mumkin.",
+    "getPremium": "Premium olish",
+    "admin": "To'lovlar (admin)"
   },
   "Dashboard": {
     "title": "Mening CV'larim",
@@ -243,7 +245,8 @@
     "limit": "Bepul tarifda faqat 1 ta CV saqlanadi.",
     "downloadWord": "Word (DOCX)",
     "premiumDocx": "Word formati Premium'da mavjud.",
-    "downloadPng": "Rasm (PNG)"
+    "downloadPng": "Rasm (PNG)",
+    "premiumCta": "Premium"
   },
   "Templates": {
     "title": "CV shablonlari",
@@ -365,5 +368,71 @@
         "hint": "Endi uni yuklab olishingiz mumkin."
       }
     }
+  },
+  "Premium": {
+    "metaTitle": "Premium",
+    "title": "Barcha imkoniyatlarni oching",
+    "subtitle": "Bir marta to'laysiz, umrbod foydalanasiz. Obuna yo'q.",
+    "currency": "so'm",
+    "oneTime": "bir martalik",
+    "benefits": {
+      "resumes": "Cheksiz CV (har bir ish uchun alohida)",
+      "templates": "8 ta shablonning hammasi",
+      "docx": "Word (DOCX) formatida yuklab olish",
+      "ai": "AI yordamchi: matnni yaxshilash va tarjima",
+      "forever": "Umrbod: keyingi yangi shablonlar ham"
+    },
+    "loginTitle": "Avval kiring",
+    "loginText": "To'lov akkauntingizga bog'lanadi, shuning uchun Telegram yoki Google orqali kiring.",
+    "login": "Kirish",
+    "havePremium": "Sizda Premium bor",
+    "havePremiumText": "Barcha shablonlar, Word va cheksiz CV ochiq.",
+    "toDashboard": "Mening CV'larim",
+    "unavailableTitle": "To'lov hozircha mavjud emas",
+    "unavailableText": "Tez orada ochiladi. Iltimos, keyinroq urinib ko'ring.",
+    "payTitle": "To'lov usulini tanlang",
+    "tabCard": "Karta orqali",
+    "tabStars": "Telegram Stars",
+    "step1": "Quyidagi kartaga {amount} so'm o'tkazing (Click, Payme, Uzum yoki bank ilovasi orqali)",
+    "copy": "Nusxa",
+    "copied": "Karta raqami nusxalandi",
+    "step2": "To'lov chekining skrinshotini yuklang",
+    "upload": "Chek rasmini tanlash",
+    "change": "Boshqasini tanlash",
+    "receiptAlt": "To'lov cheki",
+    "step3": "Tekshirish uchun yuboring",
+    "send": "Chekni yuborish",
+    "sent": "Chek yuborildi. Tasdiqlangach, Premium avtomatik ochiladi.",
+    "sendError": "Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
+    "fileError": "Rasmni o'qib bo'lmadi. JPEG yoki PNG tanlang.",
+    "alreadyPending": "Chekingiz allaqachon tekshirilmoqda.",
+    "pendingTitle": "Chekingiz tekshirilmoqda",
+    "pendingText": "Odatda 1-2 soat ichida tasdiqlanadi. Bu sahifani yopishingiz mumkin: tasdiqlangach Telegram orqali xabar keladi.",
+    "rejected": "Oldingi chek tasdiqlanmadi.",
+    "reason": "Sabab",
+    "starsText": "Telegram ilovasi ochiladi va Stars bilan bir bosishda to'laysiz. To'lovdan so'ng Premium darhol ochiladi.",
+    "payStars": "{stars} ⭐ bilan to'lash",
+    "starsWaiting": "To'lov kutilmoqda. Telegram'da to'lagach, bu sahifa o'zi yangilanadi.",
+    "activated": "Premium faollashdi! Barcha imkoniyatlar ochiq."
+  },
+  "Admin": {
+    "metaTitle": "Admin: to'lovlar",
+    "title": "To'lovlar",
+    "refresh": "Yangilash",
+    "status": {
+      "pending": "Kutilmoqda",
+      "approved": "Tasdiqlangan",
+      "rejected": "Rad etilgan"
+    },
+    "empty": "Hozircha bo'sh.",
+    "card": "Karta",
+    "receipt": "Chek",
+    "notePh": "Rad etish sababi (ixtiyoriy)",
+    "approve": "Tasdiqlash",
+    "reject": "Rad etish",
+    "approved": "Tasdiqlandi, Premium yoqildi",
+    "rejected": "Rad etildi",
+    "error": "Xatolik. Sahifani yangilang.",
+    "forbidden": "Bu sahifa faqat admin uchun."
   }
 }

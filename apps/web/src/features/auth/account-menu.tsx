@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutDashboard, LogOut } from "lucide-react";
+import { Crown, LayoutDashboard, LogOut, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -57,6 +57,22 @@ export function AccountMenu({ loginLabel }: { loginLabel: string }) {
             {td("title")}
           </Link>
         </DropdownMenuItem>
+        {me.plan !== "premium" && (
+          <DropdownMenuItem asChild>
+            <Link href="/premium">
+              <Crown />
+              {t("getPremium")}
+            </Link>
+          </DropdownMenuItem>
+        )}
+        {me.role === "admin" && (
+          <DropdownMenuItem asChild>
+            <Link href="/admin">
+              <ShieldCheck />
+              {t("admin")}
+            </Link>
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem onSelect={() => logout.mutate(undefined, { onSettled: () => router.push("/") })}>
           <LogOut />
           {t("logout")}

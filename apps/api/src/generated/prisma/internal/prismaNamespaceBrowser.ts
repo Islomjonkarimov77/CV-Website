@@ -131,6 +131,8 @@ export const PaymentScalarFieldEnum = {
   currency: 'currency',
   status: 'status',
   receiptKey: 'receiptKey',
+  receiptData: 'receiptData',
+  receiptMime: 'receiptMime',
   telegramChargeId: 'telegramChargeId',
   note: 'note',
   createdAt: 'createdAt',

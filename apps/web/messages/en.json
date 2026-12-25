@@ -211,7 +211,9 @@
     "terms": "By logging in you agree to the privacy policy.",
     "logout": "Log out",
     "account": "Dashboard",
-    "guestNote": "You can also build a CV without an account."
+    "guestNote": "You can also build a CV without an account.",
+    "getPremium": "Get Premium",
+    "admin": "Payments (admin)"
   },
   "Dashboard": {
     "title": "My CVs",
@@ -243,7 +245,8 @@
     "limit": "The free plan saves only 1 CV.",
     "downloadWord": "Word (DOCX)",
     "premiumDocx": "Word format is available with Premium.",
-    "downloadPng": "Image (PNG)"
+    "downloadPng": "Image (PNG)",
+    "premiumCta": "Premium"
   },
   "Templates": {
     "title": "CV templates",
@@ -365,5 +368,71 @@
         "hint": "You can download it now."
       }
     }
+  },
+  "Premium": {
+    "metaTitle": "Premium",
+    "title": "Unlock everything",
+    "subtitle": "Pay once, use forever. No subscription.",
+    "currency": "UZS",
+    "oneTime": "one-time",
+    "benefits": {
+      "resumes": "Unlimited CVs (one for each job)",
+      "templates": "All 8 templates",
+      "docx": "Download as Word (DOCX)",
+      "ai": "AI helper: improve and translate text",
+      "forever": "Forever: including future templates"
+    },
+    "loginTitle": "Log in first",
+    "loginText": "The payment is linked to your account, so log in with Telegram or Google.",
+    "login": "Log in",
+    "havePremium": "You have Premium",
+    "havePremiumText": "All templates, Word and unlimited CVs are unlocked.",
+    "toDashboard": "My CVs",
+    "unavailableTitle": "Payments are not available yet",
+    "unavailableText": "Coming soon. Please try again later.",
+    "payTitle": "Choose a payment method",
+    "tabCard": "Bank card",
+    "tabStars": "Telegram Stars",
+    "step1": "Transfer {amount} UZS to the card below (via Click, Payme, Uzum or your bank app)",
+    "copy": "Copy",
+    "copied": "Card number copied",
+    "step2": "Upload a screenshot of the receipt",
+    "upload": "Choose receipt image",
+    "change": "Choose another",
+    "receiptAlt": "Payment receipt",
+    "step3": "Send it for review",
+    "send": "Send receipt",
+    "sent": "Receipt sent. Premium unlocks automatically once approved.",
+    "sendError": "Could not send. Check your connection and try again.",
+    "fileError": "Could not read the image. Choose a JPEG or PNG.",
+    "alreadyPending": "Your receipt is already under review.",
+    "pendingTitle": "Your receipt is under review",
+    "pendingText": "Usually approved within 1-2 hours. You can close this page: you will get a Telegram message once approved.",
+    "rejected": "Your previous receipt was not approved.",
+    "reason": "Reason",
+    "starsText": "Telegram opens and you pay with Stars in one tap. Premium unlocks right after payment.",
+    "payStars": "Pay {stars} ⭐",
+    "starsWaiting": "Waiting for payment. This page updates by itself after you pay in Telegram.",
+    "activated": "Premium is active! Everything is unlocked."
+  },
+  "Admin": {
+    "metaTitle": "Admin: payments",
+    "title": "Payments",
+    "refresh": "Refresh",
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "empty": "Nothing here yet.",
+    "card": "Card",
+    "receipt": "Receipt",
+    "notePh": "Reason for rejection (optional)",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approved": "Approved, Premium enabled",
+    "rejected": "Rejected",
+    "error": "Something went wrong. Refresh the page.",
+    "forbidden": "This page is for admins only."
   }
 }

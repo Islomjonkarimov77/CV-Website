@@ -8,7 +8,7 @@ import { loadEnv } from "../src/config/env.js";
 export const BOT_TOKEN = "123456:TEST_TOKEN_FOR_TESTS_ONLY";
 export const ORIGIN = "http://localhost:3000";
 
-export const testEnv = () =>
+export const testEnv = (extra: Record<string, string> = {}) =>
   loadEnv({
     ...process.env,
     NODE_ENV: "test",
@@ -17,6 +17,7 @@ export const testEnv = () =>
     TELEGRAM_BOT_USERNAME: "cvchi_test_bot",
     WEB_ORIGIN: ORIGIN,
     PUBLIC_WEB_URL: ORIGIN,
+    ...extra,
   });
 
 export async function makeApp(): Promise<INestApplication> {
