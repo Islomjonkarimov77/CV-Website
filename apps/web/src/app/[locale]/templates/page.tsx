@@ -9,7 +9,6 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { UseTemplateButton } from "@/features/templates/use-template-button";
 import type { AppLocale } from "@/i18n/routing";
 
-const NAMES = { classic: "Classic", modern: "Modern", minimal: "Minimal", creative: "Creative" } as const;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/templates">): Promise<Metadata> {
   const { locale } = await params;
@@ -21,6 +20,7 @@ export default async function TemplatesPage({ params }: PageProps<"/[locale]/tem
   const { locale } = await params;
   setRequestLocale(locale as AppLocale);
   const t = await getTranslations("Templates");
+  const tn = await getTranslations("Editor.design.templates");
   return (
     <>
       <SiteHeader />
@@ -38,7 +38,7 @@ export default async function TemplatesPage({ params }: PageProps<"/[locale]/tem
                 <div className="border-b bg-muted/40 p-4">
                   <Image
                     src={`/templates/${id}.jpg`}
-                    alt={NAMES[id]}
+                    alt={tn(id)}
                     width={827}
                     height={1169}
                     className="w-full rounded-sm shadow-md ring-1 ring-black/5"
@@ -46,7 +46,7 @@ export default async function TemplatesPage({ params }: PageProps<"/[locale]/tem
                   />
                 </div>
                 <CardHeader className="flex-row items-center justify-between">
-                  <CardTitle>{NAMES[id]}</CardTitle>
+                  <CardTitle>{tn(id)}</CardTitle>
                   <Badge variant={free ? "secondary" : "default"}>{free ? t("free") : t("premium")}</Badge>
                 </CardHeader>
                 <CardContent className="flex flex-wrap gap-1.5">

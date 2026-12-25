@@ -6,17 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { cn } from "@/lib/utils";
-import { renderResumePdf } from "./render-pdf";
+import { loadPdfJs, renderResumePdf } from "./render-pdf";
 
-type PdfJs = typeof import("pdfjs-dist");
-let pdfjsPromise: Promise<PdfJs> | null = null;
-function loadPdfJs(): Promise<PdfJs> {
-  pdfjsPromise ??= import("pdfjs-dist").then((m) => {
-    m.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
-    return m;
-  });
-  return pdfjsPromise;
-}
 
 /**
  * Jonli ko'rinish: CV yuklab olinadigan PDF bilan aynan bir xil hujjatdan chiziladi.
