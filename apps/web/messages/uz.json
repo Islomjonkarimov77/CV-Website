@@ -170,7 +170,11 @@
         "classic": "Klassik",
         "minimal": "Minimal",
         "modern": "Zamonaviy",
-        "creative": "Kreativ"
+        "creative": "Kreativ",
+        "student": "Talaba",
+        "executive": "Rahbar",
+        "compact": "Ixcham",
+        "timeline": "Vaqt chizig'i"
       },
       "withPhoto": "Rasmli",
       "noPhoto": "Rasmsiz"
@@ -236,7 +240,8 @@
     "local": "Brauzerda saqlangan",
     "limit": "Bepul tarifda faqat 1 ta CV saqlanadi.",
     "downloadWord": "Word (DOCX)",
-    "premiumDocx": "Word formati Premium'da mavjud."
+    "premiumDocx": "Word formati Premium'da mavjud.",
+    "downloadPng": "Rasm (PNG)"
   },
   "Templates": {
     "title": "CV shablonlari",

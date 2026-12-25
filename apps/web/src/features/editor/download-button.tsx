@@ -1,7 +1,7 @@
 "use client";
 
 import { canExportDocx, canUseTemplate } from "@cv/schema";
-import { ChevronDown, Download, FileText, Loader2 } from "lucide-react";
+import { ChevronDown, Download, FileText, ImageIcon, Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -10,7 +10,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { useMe } from "@/features/auth/use-auth";
 import { api, apiBlob, json, type ResumeDto } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import { downloadBlob, renderResumePdf, resumeFileName } from "./preview/render-pdf";
+import { downloadBlob, pdfToPng, renderResumePdf, resumeFileName } from "./preview/render-pdf";
 import { useEditorStore } from "./store";
 
 /** Saqlanmagan o'zgarishlarni serverga yozib, eksport so'nggi variantdan bo'lishini ta'minlaydi. */
@@ -42,7 +42,7 @@ export function DownloadButton({ className }: { className?: string }) {
   const plan = me?.plan ?? "free";
   const [busy, setBusy] = useState(false);
 
-  async function run(format: "pdf" | "docx") {
+  async function run(format: "pdf" | "docx" | "png") {
     const resume = useEditorStore.getState().resume;
     const needsServer = format === "docx" || !canUseTemplate("free", resume.theme.templateId);
     if (needsServer && (format === "docx" ? !canExportDocx(plan) : !canUseTemplate(plan, resume.theme.templateId))) {
@@ -51,9 +51,12 @@ export function DownloadButton({ className }: { className?: string }) {
     }
     setBusy(true);
     try {
-      const blob = needsServer
-        ? await apiBlob(`/resumes/${await flushToServer()}/export?format=${format}`)
+      const serverFormat = format === "docx" ? "docx" : "pdf";
+      const source = needsServer
+        ? await apiBlob(`/resumes/${await flushToServer()}/export?format=${serverFormat}`)
         : await renderResumePdf(resume);
+      // PNG brauzerda PDF'dan chiziladi: shablon va tarif qoidalari PDF bilan bir xil
+      const blob = format === "png" ? await pdfToPng(source) : source;
       downloadBlob(blob, resumeFileName(resume, format));
       toast.success(t("downloadDone"));
     } catch (err) {
@@ -80,6 +83,10 @@ export function DownloadButton({ className }: { className?: string }) {
           <DropdownMenuItem onSelect={() => void run("pdf")}>
             <Download />
             PDF
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => void run("png")}>
+            <ImageIcon />
+            {ts("downloadPng")}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => void run("docx")}>
             <FileText />

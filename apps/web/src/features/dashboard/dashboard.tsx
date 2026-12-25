@@ -26,16 +26,10 @@ import { useMe } from "@/features/auth/use-auth";
 import { useRouter } from "@/i18n/navigation";
 import { api, ApiError, type ResumeDto, type ResumeSummary } from "@/lib/api";
 
-const TEMPLATE_NAMES: Record<(typeof TEMPLATE_IDS)[number], string> = {
-  classic: "Classic",
-  modern: "Modern",
-  minimal: "Minimal",
-  creative: "Creative",
-};
-
 export function Dashboard() {
   const t = useTranslations("Dashboard");
   const ts = useTranslations("Sync");
+  const tn = useTranslations("Editor.design.templates");
   const format = useFormatter();
   const locale = useLocale() as CvLocale;
   const router = useRouter();
@@ -146,7 +140,7 @@ export function Dashboard() {
                 </DropdownMenu>
               </CardHeader>
               <CardFooter className="mt-auto justify-between gap-2">
-                <Badge variant="outline">{TEMPLATE_NAMES[r.templateId as keyof typeof TEMPLATE_NAMES] ?? r.templateId}</Badge>
+                <Badge variant="outline">{(TEMPLATE_IDS as readonly string[]).includes(r.templateId) ? tn(r.templateId as (typeof TEMPLATE_IDS)[number]) : r.templateId}</Badge>
                 <Button size="sm" variant="secondary" onClick={() => open.mutate(r.id)} disabled={open.isPending}>
                   <Pencil />
                   {t("open")}

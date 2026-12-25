@@ -130,7 +130,7 @@ export const resumeContentSchema = z.object({
   sections: z.array(sectionSchema).max(15),
 });
 
-export const TEMPLATE_IDS = ["classic", "modern", "minimal", "creative"] as const;
+export const TEMPLATE_IDS = ["classic", "minimal", "student", "modern", "creative", "executive", "compact", "timeline"] as const;
 export const FONT_IDS = ["inter", "roboto", "merriweather"] as const;
 export const PAPER_SIZES = ["A4", "LETTER"] as const;
 

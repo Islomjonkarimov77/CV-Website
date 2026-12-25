@@ -12,7 +12,7 @@ export const PREMIUM_PRICE = {
 export const FREE_LIMITS = {
   /** Bepul foydalanuvchi yarata oladigan CV soni */
   resumes: 1,
-  templates: ["classic", "minimal"] as TemplateId[],
+  templates: ["classic", "minimal", "student"] as TemplateId[],
   docx: false,
   ai: false,
 } as const;

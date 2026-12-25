@@ -170,7 +170,11 @@
         "classic": "Classic",
         "minimal": "Minimal",
         "modern": "Modern",
-        "creative": "Creative"
+        "creative": "Creative",
+        "student": "Student",
+        "executive": "Executive",
+        "compact": "Compact",
+        "timeline": "Timeline"
       },
       "withPhoto": "Photo",
       "noPhoto": "No photo"
@@ -236,7 +240,8 @@
     "local": "Saved in this browser",
     "limit": "The free plan saves only 1 CV.",
     "downloadWord": "Word (DOCX)",
-    "premiumDocx": "Word format is available with Premium."
+    "premiumDocx": "Word format is available with Premium.",
+    "downloadPng": "Image (PNG)"
   },
   "Templates": {
     "title": "CV templates",

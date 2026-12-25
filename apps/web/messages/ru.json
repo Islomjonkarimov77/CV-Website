@@ -170,7 +170,11 @@
         "classic": "Классический",
         "minimal": "Минимал",
         "modern": "Современный",
-        "creative": "Креативный"
+        "creative": "Креативный",
+        "student": "Студент",
+        "executive": "Руководитель",
+        "compact": "Компактный",
+        "timeline": "Хронология"
       },
       "withPhoto": "С фото",
       "noPhoto": "Без фото"
@@ -236,7 +240,8 @@
     "local": "Сохранено в браузере",
     "limit": "В бесплатном тарифе сохраняется только 1 резюме.",
     "downloadWord": "Word (DOCX)",
-    "premiumDocx": "Формат Word доступен в Premium."
+    "premiumDocx": "Формат Word доступен в Premium.",
+    "downloadPng": "Картинка (PNG)"
   },
   "Templates": {
     "title": "Шаблоны резюме",

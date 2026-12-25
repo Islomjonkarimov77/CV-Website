@@ -1,6 +1,7 @@
 "use client";
 
 import { canUseTemplate, CV_LOCALES, FONT_IDS, PAPER_SIZES, TEMPLATE_IDS, type TemplateId } from "@cv/schema";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 import { Check, Crown } from "lucide-react";
@@ -16,63 +17,17 @@ const FONT_LABELS: Record<(typeof FONT_IDS)[number], string> = { inter: "Inter",
 const LOCALE_LABELS: Record<(typeof CV_LOCALES)[number], string> = { uz: "O'zbekcha", ru: "Русский", en: "English" };
 
 /** Shablonning kichik sxematik ko'rinishi (rasm yuklamasdan, tez). */
-function TemplateThumb({ id, color }: { id: TemplateId; color: string }) {
-  const line = (w: string, extra = "") => <div className={cn("h-1 rounded-full bg-zinc-300", extra)} style={{ width: w }} />;
-  if (id === "modern")
-    return (
-      <div className="flex h-full">
-        <div className="flex w-1/3 flex-col items-center gap-1 p-1.5" style={{ backgroundColor: color }}>
-          <div className="size-5 rounded-full bg-white/70" />
-          <div className="mt-1 h-1 w-full rounded-full bg-white/50" />
-          <div className="h-1 w-3/4 rounded-full bg-white/50" />
-        </div>
-        <div className="flex flex-1 flex-col gap-1 p-1.5">
-          <div className="h-1.5 w-3/4 rounded-full bg-zinc-700" />
-          {line("90%")}
-          {line("70%")}
-          {line("85%")}
-        </div>
-      </div>
-    );
-  if (id === "creative")
-    return (
-      <div className="flex h-full flex-col">
-        <div className="flex items-center gap-1 p-1.5" style={{ backgroundColor: `${color}22` }}>
-          <div className="size-4 rounded-full" style={{ backgroundColor: color }} />
-          <div className="h-1.5 w-1/2 rounded-full" style={{ backgroundColor: color }} />
-        </div>
-        <div className="flex flex-col gap-1 p-1.5">
-          <div className="h-1.5 w-1/3 rounded-sm" style={{ backgroundColor: color }} />
-          {line("90%")}
-          {line("75%")}
-        </div>
-      </div>
-    );
-  if (id === "minimal")
-    return (
-      <div className="flex h-full flex-col gap-1 p-2">
-        <div className="ml-[30%] h-1.5 w-1/2 rounded-full bg-zinc-700" />
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="mt-1 flex gap-1">
-            <div className="h-1 w-1/4 rounded-full" style={{ backgroundColor: color }} />
-            <div className="flex flex-1 flex-col gap-0.5">
-              {line("90%")}
-              {line("60%")}
-            </div>
-          </div>
-        ))}
-      </div>
-    );
+/** Haqiqiy shablon ko'rinishi (namuna ma'lumot bilan oldindan chizilgan rasm). */
+function TemplateThumb({ id }: { id: TemplateId }) {
   return (
-    <div className="flex h-full flex-col gap-1 p-2">
-      <div className="h-1.5 w-1/2 rounded-full bg-zinc-700" />
-      <div className="h-1 w-1/3 rounded-full" style={{ backgroundColor: color }} />
-      <div className="mt-1 h-px w-full" style={{ backgroundColor: color }} />
-      {line("95%")}
-      {line("80%")}
-      <div className="mt-1 h-px w-full" style={{ backgroundColor: color }} />
-      {line("90%")}
-    </div>
+    <Image
+      src={`/templates/${id}.jpg`}
+      alt=""
+      width={827}
+      height={1170}
+      sizes="(min-width: 640px) 140px, 45vw"
+      className="h-full w-full object-cover object-top"
+    />
   );
 }
 
@@ -109,7 +64,7 @@ export function DesignStep() {
                 )}
               >
                 <div className="aspect-[1/1.3] overflow-hidden rounded-md bg-white ring-1 ring-border">
-                  <TemplateThumb id={id} color={theme.color} />
+                  <TemplateThumb id={id} />
                 </div>
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-sm font-medium">{t(`templates.${id}`)}</span>
