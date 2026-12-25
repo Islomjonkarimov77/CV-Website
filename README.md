@@ -31,3 +31,14 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm build
 ```
 
 Har PR GitHub Actions'da shu tekshiruvlardan o'tadi.
+
+## Jonli muhit
+
+| Qism | Qayerda | Eslatma |
+| --- | --- | --- |
+| Sayt (`apps/web`) | Vercel, `cv-website` loyihasi | `main`ga push bo'lsa o'zi yangilanadi. `API_URL` = API manzili |
+| API (`apps/api`) | Render, `cvchi-api` (Blueprint: `render.yaml`) | Free tarif, Frankfurt. Kalitlar Render panelida |
+| Baza | Neon, `CVchi` loyihasi (Frankfurt) | `DATABASE_URL` faqat Render panelida saqlanadi |
+
+Brauzer API'ga sayt domeni orqali boradi (`/api/v1/*` → `API_URL`), shuning uchun kirish cookie'lari birinchi tomon bo'ladi.
+`API_URL` Vercel'da o'zgarsa, yangi deploy kerak (rewrite build vaqtida yoziladi).
