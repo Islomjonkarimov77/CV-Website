@@ -1,14 +1,14 @@
 "use client";
 
 import { canExportDocx, canUseTemplate } from "@cv/schema";
-import { ChevronDown, Download, FileText, ImageIcon, Loader2 } from "lucide-react";
+import { ChevronDown, Download, FileText, ImageIcon, Loader2, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useMe } from "@/features/auth/use-auth";
-import { api, apiBlob, json, type ResumeDto } from "@/lib/api";
+import { api, ApiError, apiBlob, json, type ResumeDto } from "@/lib/api";
 import { useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { downloadBlob, pdfToPng, renderResumePdf, resumeFileName } from "./preview/render-pdf";
@@ -71,6 +71,23 @@ export function DownloadButton({ className }: { className?: string }) {
     }
   }
 
+  async function sendToTelegram() {
+    const resume = useEditorStore.getState().resume;
+    if (!canUseTemplate(plan, resume.theme.templateId)) {
+      toast.info(t("downloadPremium"), { action: { label: ts("premiumCta"), onClick: () => router.push("/premium") } });
+      return;
+    }
+    setBusy(true);
+    try {
+      await api(`/resumes/${await flushToServer()}/send-telegram`, { method: "POST" });
+      toast.success(ts("telegramSent"));
+    } catch (err) {
+      toast.error(err instanceof ApiError && err.code === "BOT_NOT_STARTED" ? ts("telegramStart") : t("downloadError"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <div className={cn("inline-flex", className)}>
       <Button onClick={() => void run("pdf")} disabled={busy} className="flex-1 rounded-r-none">
@@ -96,6 +113,12 @@ export function DownloadButton({ className }: { className?: string }) {
             <FileText />
             {ts("downloadWord")}
           </DropdownMenuItem>
+          {me?.hasTelegram && (
+            <DropdownMenuItem onSelect={() => void sendToTelegram()}>
+              <Send />
+              {ts("sendTelegram")}
+            </DropdownMenuItem>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

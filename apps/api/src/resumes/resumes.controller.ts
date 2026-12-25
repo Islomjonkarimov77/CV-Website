@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -11,6 +12,7 @@ import {
   Put,
   Query,
   Res,
+  ServiceUnavailableException,
   UseGuards,
 } from "@nestjs/common";
 import { Throttle } from "@nestjs/throttler";
@@ -22,6 +24,7 @@ import { ZodValidationPipe } from "../common/zod-validation.pipe.js";
 import type { User } from "../generated/prisma/client.js";
 import { buildDocx } from "./docx-builder.js";
 import { renderPdf } from "./pdf-renderer.js";
+import { TelegramService } from "../telegram/telegram.service.js";
 import { ResumesService } from "./resumes.service.js";
 
 const createSchema = z.object({ resume: resumeSchema });
@@ -36,7 +39,10 @@ function contentDisposition(name: string, ext: string) {
 @Controller("resumes")
 @UseGuards(AuthGuard)
 export class ResumesController {
-  constructor(private readonly resumes: ResumesService) {}
+  constructor(
+    private readonly resumes: ResumesService,
+    private readonly telegram: TelegramService,
+  ) {}
 
   @Get()
   list(@CurrentUser() user: User) {
@@ -99,5 +105,28 @@ export class ResumesController {
     res.setHeader("content-disposition", contentDisposition(name, format));
     res.setHeader("cache-control", "no-store");
     res.send(buf);
+  }
+
+  /** CV PDF'ini foydalanuvchining Telegram'iga bot orqali yuboradi (telefonda saqlash va ulashish oson). */
+  @Post(":id/send-telegram")
+  @HttpCode(200)
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  async sendTelegram(@CurrentUser() user: User, @Param("id", ParseUUIDPipe) id: string) {
+    if (!this.telegram.enabled) throw new ServiceUnavailableException({ code: "TELEGRAM_DISABLED", message: "Telegram bot is not configured" });
+    if (!user.telegramId) throw new BadRequestException({ code: "NO_TELEGRAM", message: "Log in with Telegram to use this" });
+    const { resume } = await this.resumes.get(user, id);
+    if (!canUseTemplate(user.plan, resume.theme.templateId)) {
+      throw new ForbiddenException({ code: "PREMIUM_REQUIRED", message: "This template is a Premium feature" });
+    }
+    const name = resume.content.basics.fullName || resume.title;
+    const ascii = name.normalize("NFKD").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "CV";
+    try {
+      await this.telegram.sendDocument(user.telegramId, await renderPdf(resume), `${ascii}_CV.pdf`, "application/pdf", "📄 CV'ingiz tayyor. Omad!");
+    } catch (e) {
+      // 403: foydalanuvchi botni bloklagan yoki hali /start bosmagan
+      const blocked = (e as { code?: number }).code === 403 || (e as { code?: number }).code === 400;
+      throw new ServiceUnavailableException({ code: blocked ? "BOT_NOT_STARTED" : "TELEGRAM_FAILED", message: (e as Error).message });
+    }
+    return { ok: true };
   }
 }

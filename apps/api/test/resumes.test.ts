@@ -106,3 +106,22 @@ describe("resumes (integration)", () => {
     expect(Buffer.from(docx.body).subarray(0, 2).toString()).toBe("PK");
   }, 30_000);
 });
+
+describe("send to Telegram", () => {
+  let app: INestApplication;
+  beforeAll(async () => {
+    app = await makeApp();
+  });
+  afterAll(async () => {
+    await app.close();
+  });
+
+  it("sends the PDF to the user's Telegram chat", async () => {
+    const { TelegramService } = await import("../src/telegram/telegram.service.js");
+    const tg = app.get(TelegramService);
+    const { agent, tgId } = await loginAgent(app);
+    const created = await agent.post("/api/v1/resumes").set("origin", ORIGIN).send({ resume: sampleResume() }).expect(201);
+    await agent.post(`/api/v1/resumes/${created.body.id}/send-telegram`).set("origin", ORIGIN).expect(200);
+    expect(tg.sent.at(-1)).toMatchObject({ method: "sendDocument", params: { chat_id: String(tgId) } });
+  });
+});

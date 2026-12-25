@@ -246,7 +246,10 @@
     "downloadWord": "Word (DOCX)",
     "premiumDocx": "Word format is available with Premium.",
     "downloadPng": "Image (PNG)",
-    "premiumCta": "Premium"
+    "premiumCta": "Premium",
+    "sendTelegram": "Send to Telegram",
+    "telegramSent": "Your CV was sent to your Telegram.",
+    "telegramStart": "Open our bot and press /start first, then try again."
   },
   "Templates": {
     "title": "CV templates",

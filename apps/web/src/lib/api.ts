@@ -56,6 +56,7 @@ export interface PublicUser {
   email: string | null;
   avatarUrl: string | null;
   telegramUsername: string | null;
+  hasTelegram: boolean;
   plan: "free" | "premium";
   role: "user" | "admin";
 }
