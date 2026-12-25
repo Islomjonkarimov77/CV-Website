@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { FieldGroup } from "@/components/ui/field";
+import { AiButton } from "../ai-button";
 import { TextField } from "../form-fields";
 import { useEditorStore } from "../store";
 
@@ -20,6 +21,7 @@ export function SummaryStep() {
         multiline
         rows={7}
         maxLength={3000}
+        action={<AiButton kind="summary" value={summary} onChange={setSummary} />}
         hint={`${t("tip")} (${summary.trim().length}/3000)`}
       />
     </FieldGroup>

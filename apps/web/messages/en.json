@@ -434,5 +434,23 @@
     "rejected": "Rejected",
     "error": "Something went wrong. Refresh the page.",
     "forbidden": "This page is for admins only."
+  },
+  "Ai": {
+    "button": "AI",
+    "working": "Writing...",
+    "improveSummary": "Rewrite professionally",
+    "improveDescription": "Turn into achievement bullets",
+    "translate": {
+      "en": "Translate to English",
+      "ru": "Translate to Russian",
+      "uz": "Translate to Uzbek"
+    },
+    "done": "Done! Text updated.",
+    "undo": "Undo",
+    "premium": "The AI helper is a Premium feature.",
+    "empty": "Write a sentence or two first, AI will polish it.",
+    "limit": "Daily AI limit reached. Try again tomorrow.",
+    "busy": "AI is busy right now. Try again in a minute.",
+    "error": "AI failed. Please try again."
   }
 }

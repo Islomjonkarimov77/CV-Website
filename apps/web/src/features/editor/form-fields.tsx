@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ComponentProps } from "react";
+import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -20,6 +20,8 @@ interface TextFieldProps {
   autoComplete?: string;
   maxLength?: number;
   className?: string;
+  /** Yorliq yonidagi qo'shimcha tugma (masalan, AI) */
+  action?: ReactNode;
 }
 
 export function TextField({
@@ -36,6 +38,7 @@ export function TextField({
   autoComplete,
   maxLength,
   className,
+  action,
 }: TextFieldProps) {
   const id = useId();
   const [touched, setTouched] = useState(false);
@@ -53,7 +56,14 @@ export function TextField({
 
   return (
     <Field data-invalid={error ? true : undefined} className={className}>
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      {action ? (
+        <div className="flex items-center justify-between gap-2">
+          <FieldLabel htmlFor={id}>{label}</FieldLabel>
+          {action}
+        </div>
+      ) : (
+        <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      )}
       {multiline ? (
         <Textarea {...common} rows={rows} onChange={(e) => onChange(e.target.value)} />
       ) : (

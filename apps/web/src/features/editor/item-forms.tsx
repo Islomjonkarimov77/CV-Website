@@ -6,6 +6,7 @@ import { useId } from "react";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { AiButton } from "./ai-button";
 import { MonthField, TextField } from "./form-fields";
 import { isHttpUrl } from "./validators";
 
@@ -48,6 +49,7 @@ export function ItemForm({
       rows={5}
       maxLength={3000}
       hint={t("section.descriptionTip")}
+      action={<AiButton kind="description" value={String(i.description ?? "")} onChange={(v) => onChange({ description: v })} />}
     />
   );
   const url = text("url", "url", undefined, {
